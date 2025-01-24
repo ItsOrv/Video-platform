@@ -65,3 +65,61 @@ DATABASES = {
 
 # Password validation (strong passwords)
 AUTH_PASSWORD_VALIDATORS = [
+    {
+        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+    },
+    {
+        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+    },
+]
+
+# Internationalization settings
+LANGUAGE_CODE = 'en-us'
+TIME_ZONE = 'UTC'
+
+USE_I18N = True
+USE_L10N = True
+USE_TZ = True
+
+# Static and media files settings
+STATIC_URL = '/static/'  # The URL for static files (CSS, JS, etc.)
+STATICFILES_DIRS = [BASE_DIR / 'static']  # Additional static file directories
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # Where collected static files go in production
+
+MEDIA_URL = '/media/'  # The URL for user-uploaded files (e.g., videos, images)
+MEDIA_ROOT = BASE_DIR / 'media'  # The directory where media files are stored
+
+# User authentication
+AUTH_USER_MODEL = 'accounts.CustomUser'  # Custom user model for the project
+
+# Default primary key field type
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Email settings (use a real SMTP service in production)
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+# Subscription and Payment Settings
+# Define the plans, payment gateway configuration, etc.
+PAYMENT_GATEWAY_KEY = 'your-payment-gateway-key'
+
+# Secure video streaming (for DRM)
+VIDEO_STREAMING_SERVER = 'your-video-streaming-server-url'
+
+# For deployment, consider adding these settings:
+# CSRF_COOKIE_SECURE = True  # If you're using HTTPS in production
+# SESSION_COOKIE_SECURE = True  # To use cookies securely
+# SECURE_SSL_REDIRECT = True  # Automatically redirect HTTP to HTTPS
+
+# Custom site domain if needed
+SITE_ID = 1
+
+
+CELERY_BROKER_URL = 'redis://localhost:6379/0'
+CELERY_ACCEPT_CONTENT = ['json']
+CELERY_TASK_SERIALIZER = 'json'
