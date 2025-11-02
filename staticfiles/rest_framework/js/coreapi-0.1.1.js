@@ -19,3 +19,68 @@ var BasicAuthentication = function () {
 
   _createClass(BasicAuthentication, [{
     key: 'authenticate',
+    value: function authenticate(options) {
+      options.headers['Authorization'] = this.auth;
+      return options;
+    }
+  }]);
+
+  return BasicAuthentication;
+}();
+
+module.exports = {
+  BasicAuthentication: BasicAuthentication
+};
+
+},{}],2:[function(require,module,exports){
+'use strict';
+
+var basic = require('./basic');
+var session = require('./session');
+var token = require('./token');
+
+module.exports = {
+  BasicAuthentication: basic.BasicAuthentication,
+  SessionAuthentication: session.SessionAuthentication,
+  TokenAuthentication: token.TokenAuthentication
+};
+
+},{"./basic":1,"./session":3,"./token":4}],3:[function(require,module,exports){
+'use strict';
+
+var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+var utils = require('../utils');
+
+function trim(str) {
+  return str.replace(/^\s\s*/, '').replace(/\s\s*$/, '');
+}
+
+function getCookie(cookieName, cookieString) {
+  cookieString = cookieString || window.document.cookie;
+  if (cookieString && cookieString !== '') {
+    var cookies = cookieString.split(';');
+    for (var i = 0; i < cookies.length; i++) {
+      var cookie = trim(cookies[i]);
+      // Does this cookie string begin with the name we want?
+      if (cookie.substring(0, cookieName.length + 1) === cookieName + '=') {
+        return decodeURIComponent(cookie.substring(cookieName.length + 1));
+      }
+    }
+  }
+  return null;
+}
+
+var SessionAuthentication = function () {
+  function SessionAuthentication() {
+    var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+
+    _classCallCheck(this, SessionAuthentication);
+
+    this.csrfToken = getCookie(options.csrfCookieName, options.cookieString);
+    this.csrfHeaderName = options.csrfHeaderName;
+  }
+
+  _createClass(SessionAuthentication, [{
