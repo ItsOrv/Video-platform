@@ -84,3 +84,68 @@ var SessionAuthentication = function () {
   }
 
   _createClass(SessionAuthentication, [{
+    key: 'authenticate',
+    value: function authenticate(options) {
+      options.credentials = 'same-origin';
+      if (this.csrfToken && !utils.csrfSafeMethod(options.method)) {
+        options.headers[this.csrfHeaderName] = this.csrfToken;
+      }
+      return options;
+    }
+  }]);
+
+  return SessionAuthentication;
+}();
+
+module.exports = {
+  SessionAuthentication: SessionAuthentication
+};
+
+},{"../utils":15}],4:[function(require,module,exports){
+'use strict';
+
+var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+var TokenAuthentication = function () {
+  function TokenAuthentication() {
+    var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+
+    _classCallCheck(this, TokenAuthentication);
+
+    this.token = options.token;
+    this.scheme = options.scheme || 'Bearer';
+  }
+
+  _createClass(TokenAuthentication, [{
+    key: 'authenticate',
+    value: function authenticate(options) {
+      options.headers['Authorization'] = this.scheme + ' ' + this.token;
+      return options;
+    }
+  }]);
+
+  return TokenAuthentication;
+}();
+
+module.exports = {
+  TokenAuthentication: TokenAuthentication
+};
+
+},{}],5:[function(require,module,exports){
+'use strict';
+
+var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+var document = require('./document');
+var codecs = require('./codecs');
+var errors = require('./errors');
+var transports = require('./transports');
+var utils = require('./utils');
+
+function lookupLink(node, keys) {
+  var _iteratorNormalCompletion = true;
+  var _didIteratorError = false;
