@@ -279,3 +279,68 @@ function getArray(obj, key) {
 }
 
 function getContent(data, baseUrl) {
+  var excluded = ['_type', '_meta'];
+  var content = {};
+  for (var property in data) {
+    if (data.hasOwnProperty(property) && !excluded.includes(property)) {
+      var key = unescapeKey(property);
+      var value = primitiveToNode(data[property], baseUrl);
+      content[key] = value;
+    }
+  }
+  return content;
+}
+
+function primitiveToNode(data, baseUrl) {
+  var isObject = data instanceof Object && !(data instanceof Array);
+
+  if (isObject && data._type === 'document') {
+    // Document
+    var meta = getObject(data, '_meta');
+    var relativeUrl = getString(meta, 'url');
+    var url = relativeUrl ? URL(relativeUrl, baseUrl).toString() : '';
+    var title = getString(meta, 'title');
+    var description = getString(meta, 'description');
+    var content = getContent(data, url);
+    return new document.Document(url, title, description, content);
+  } else if (isObject && data._type === 'link') {
+    // Link
+    var _relativeUrl = getString(data, 'url');
+    var _url = _relativeUrl ? URL(_relativeUrl, baseUrl).toString() : '';
+    var method = getString(data, 'action') || 'get';
+    var _title = getString(data, 'title');
+    var _description = getString(data, 'description');
+    var fieldsData = getArray(data, 'fields');
+    var fields = [];
+    for (var idx = 0, len = fieldsData.length; idx < len; idx++) {
+      var value = fieldsData[idx];
+      var name = getString(value, 'name');
+      var required = getBoolean(value, 'required');
+      var location = getString(value, 'location');
+      var fieldDescription = getString(value, 'fieldDescription');
+      var field = new document.Field(name, required, location, fieldDescription);
+      fields.push(field);
+    }
+    return new document.Link(_url, method, 'application/json', fields, _title, _description);
+  } else if (isObject) {
+    // Object
+    var _content = {};
+    for (var key in data) {
+      if (data.hasOwnProperty(key)) {
+        _content[key] = primitiveToNode(data[key], baseUrl);
+      }
+    }
+    return _content;
+  } else if (data instanceof Array) {
+    // Object
+    var _content2 = [];
+    for (var _idx = 0, _len = data.length; _idx < _len; _idx++) {
+      _content2.push(primitiveToNode(data[_idx], baseUrl));
+    }
+    return _content2;
+  }
+  // Primitive
+  return data;
+}
+
+var CoreJSONCodec = function () {
