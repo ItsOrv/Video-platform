@@ -344,3 +344,68 @@ function primitiveToNode(data, baseUrl) {
 }
 
 var CoreJSONCodec = function () {
+  function CoreJSONCodec() {
+    _classCallCheck(this, CoreJSONCodec);
+
+    this.mediaType = 'application/coreapi+json';
+  }
+
+  _createClass(CoreJSONCodec, [{
+    key: 'decode',
+    value: function decode(text) {
+      var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+
+      var data = text;
+      if (options.preloaded === undefined || !options.preloaded) {
+        data = JSON.parse(text);
+      }
+      return primitiveToNode(data, options.url);
+    }
+  }]);
+
+  return CoreJSONCodec;
+}();
+
+module.exports = {
+  CoreJSONCodec: CoreJSONCodec
+};
+
+},{"../document":10,"url-parse":19}],7:[function(require,module,exports){
+'use strict';
+
+var corejson = require('./corejson');
+var json = require('./json');
+var text = require('./text');
+
+module.exports = {
+  CoreJSONCodec: corejson.CoreJSONCodec,
+  JSONCodec: json.JSONCodec,
+  TextCodec: text.TextCodec
+};
+
+},{"./corejson":6,"./json":8,"./text":9}],8:[function(require,module,exports){
+'use strict';
+
+var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+var JSONCodec = function () {
+  function JSONCodec() {
+    _classCallCheck(this, JSONCodec);
+
+    this.mediaType = 'application/json';
+  }
+
+  _createClass(JSONCodec, [{
+    key: 'decode',
+    value: function decode(text) {
+      var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+
+      return JSON.parse(text);
+    }
+  }]);
+
+  return JSONCodec;
+}();
+
