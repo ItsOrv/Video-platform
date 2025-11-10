@@ -409,3 +409,68 @@ var JSONCodec = function () {
   return JSONCodec;
 }();
 
+module.exports = {
+  JSONCodec: JSONCodec
+};
+
+},{}],9:[function(require,module,exports){
+'use strict';
+
+var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+var TextCodec = function () {
+  function TextCodec() {
+    _classCallCheck(this, TextCodec);
+
+    this.mediaType = 'text/*';
+  }
+
+  _createClass(TextCodec, [{
+    key: 'decode',
+    value: function decode(text) {
+      var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+
+      return text;
+    }
+  }]);
+
+  return TextCodec;
+}();
+
+module.exports = {
+  TextCodec: TextCodec
+};
+
+},{}],10:[function(require,module,exports){
+'use strict';
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+var Document = function Document() {
+  var url = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : '';
+  var title = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : '';
+  var description = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
+  var content = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : {};
+
+  _classCallCheck(this, Document);
+
+  this.url = url;
+  this.title = title;
+  this.description = description;
+  this.content = content;
+};
+
+var Link = function Link(url, method) {
+  var encoding = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : 'application/json';
+  var fields = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : [];
+  var title = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : '';
+  var description = arguments.length > 5 && arguments[5] !== undefined ? arguments[5] : '';
+
+  _classCallCheck(this, Link);
+
+  if (url === undefined) {
+    throw new Error('url argument is required');
+  }
+
