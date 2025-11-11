@@ -474,3 +474,67 @@ var Link = function Link(url, method) {
     throw new Error('url argument is required');
   }
 
+  if (method === undefined) {
+    throw new Error('method argument is required');
+  }
+
+  this.url = url;
+  this.method = method;
+  this.encoding = encoding;
+  this.fields = fields;
+  this.title = title;
+  this.description = description;
+};
+
+var Field = function Field(name) {
+  var required = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+  var location = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : '';
+  var description = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : '';
+
+  _classCallCheck(this, Field);
+
+  if (name === undefined) {
+    throw new Error('name argument is required');
+  }
+
+  this.name = name;
+  this.required = required;
+  this.location = location;
+  this.description = description;
+};
+
+module.exports = {
+  Document: Document,
+  Link: Link,
+  Field: Field
+};
+
+},{}],11:[function(require,module,exports){
+'use strict';
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+function _possibleConstructorReturn(self, call) { if (!self) { throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); } return call && (typeof call === "object" || typeof call === "function") ? call : self; }
+
+function _inherits(subClass, superClass) { if (typeof superClass !== "function" && superClass !== null) { throw new TypeError("Super expression must either be null or a function, not " + typeof superClass); } subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } }); if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass; }
+
+var ParameterError = function (_Error) {
+  _inherits(ParameterError, _Error);
+
+  function ParameterError(message) {
+    _classCallCheck(this, ParameterError);
+
+    var _this = _possibleConstructorReturn(this, (ParameterError.__proto__ || Object.getPrototypeOf(ParameterError)).call(this, message));
+
+    _this.message = message;
+    _this.name = 'ParameterError';
+    return _this;
+  }
+
+  return ParameterError;
+}(Error);
+
+var LinkLookupError = function (_Error2) {
+  _inherits(LinkLookupError, _Error2);
+
+  function LinkLookupError(message) {
