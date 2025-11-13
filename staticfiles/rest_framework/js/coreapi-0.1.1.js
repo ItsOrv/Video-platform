@@ -538,3 +538,68 @@ var LinkLookupError = function (_Error2) {
   _inherits(LinkLookupError, _Error2);
 
   function LinkLookupError(message) {
+    _classCallCheck(this, LinkLookupError);
+
+    var _this2 = _possibleConstructorReturn(this, (LinkLookupError.__proto__ || Object.getPrototypeOf(LinkLookupError)).call(this, message));
+
+    _this2.message = message;
+    _this2.name = 'LinkLookupError';
+    return _this2;
+  }
+
+  return LinkLookupError;
+}(Error);
+
+var ErrorMessage = function (_Error3) {
+  _inherits(ErrorMessage, _Error3);
+
+  function ErrorMessage(message, content) {
+    _classCallCheck(this, ErrorMessage);
+
+    var _this3 = _possibleConstructorReturn(this, (ErrorMessage.__proto__ || Object.getPrototypeOf(ErrorMessage)).call(this, message));
+
+    _this3.message = message;
+    _this3.content = content;
+    _this3.name = 'ErrorMessage';
+    return _this3;
+  }
+
+  return ErrorMessage;
+}(Error);
+
+module.exports = {
+  ParameterError: ParameterError,
+  LinkLookupError: LinkLookupError,
+  ErrorMessage: ErrorMessage
+};
+
+},{}],12:[function(require,module,exports){
+'use strict';
+
+var auth = require('./auth');
+var client = require('./client');
+var codecs = require('./codecs');
+var document = require('./document');
+var errors = require('./errors');
+var transports = require('./transports');
+var utils = require('./utils');
+
+var coreapi = {
+  Client: client.Client,
+  Document: document.Document,
+  Link: document.Link,
+  auth: auth,
+  codecs: codecs,
+  errors: errors,
+  transports: transports,
+  utils: utils
+};
+
+module.exports = coreapi;
+
+},{"./auth":2,"./client":5,"./codecs":7,"./document":10,"./errors":11,"./transports":14,"./utils":15}],13:[function(require,module,exports){
+'use strict';
+
+var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
+
+function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
