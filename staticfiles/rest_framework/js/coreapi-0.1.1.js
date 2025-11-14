@@ -603,3 +603,68 @@ module.exports = coreapi;
 var _createClass = function () { function defineProperties(target, props) { for (var i = 0; i < props.length; i++) { var descriptor = props[i]; descriptor.enumerable = descriptor.enumerable || false; descriptor.configurable = true; if ("value" in descriptor) descriptor.writable = true; Object.defineProperty(target, descriptor.key, descriptor); } } return function (Constructor, protoProps, staticProps) { if (protoProps) defineProperties(Constructor.prototype, protoProps); if (staticProps) defineProperties(Constructor, staticProps); return Constructor; }; }();
 
 function _classCallCheck(instance, Constructor) { if (!(instance instanceof Constructor)) { throw new TypeError("Cannot call a class as a function"); } }
+
+var fetch = require('isomorphic-fetch');
+var errors = require('../errors');
+var utils = require('../utils');
+var URL = require('url-parse');
+var urlTemplate = require('url-template');
+
+var parseResponse = function parseResponse(response, decoders, responseCallback) {
+  return response.text().then(function (text) {
+    if (responseCallback) {
+      responseCallback(response, text);
+    }
+    var contentType = response.headers.get('Content-Type');
+    var decoder = utils.negotiateDecoder(decoders, contentType);
+    var options = { url: response.url };
+    return decoder.decode(text, options);
+  });
+};
+
+var HTTPTransport = function () {
+  function HTTPTransport() {
+    var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+
+    _classCallCheck(this, HTTPTransport);
+
+    this.schemes = ['http', 'https'];
+    this.auth = options.auth || null;
+    this.headers = options.headers || {};
+    this.fetch = options.fetch || fetch;
+    this.FormData = options.FormData || window.FormData;
+    this.requestCallback = options.requestCallback;
+    this.responseCallback = options.responseCallback;
+  }
+
+  _createClass(HTTPTransport, [{
+    key: 'buildRequest',
+    value: function buildRequest(link, decoders) {
+      var params = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+
+      var fields = link.fields;
+      var method = link.method.toUpperCase();
+      var queryParams = {};
+      var pathParams = {};
+      var formParams = {};
+      var fieldNames = [];
+      var hasBody = false;
+
+      for (var idx = 0, len = fields.length; idx < len; idx++) {
+        var field = fields[idx];
+
+        // Ensure any required fields are included
+        if (!params.hasOwnProperty(field.name)) {
+          if (field.required) {
+            throw new errors.ParameterError('Missing required field: "' + field.name + '"');
+          } else {
+            continue;
+          }
+        }
+
+        fieldNames.push(field.name);
+        if (field.location === 'query') {
+          queryParams[field.name] = params[field.name];
+        } else if (field.location === 'path') {
+          pathParams[field.name] = params[field.name];
+        } else if (field.location === 'form') {
