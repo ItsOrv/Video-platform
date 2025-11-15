@@ -668,3 +668,68 @@ var HTTPTransport = function () {
         } else if (field.location === 'path') {
           pathParams[field.name] = params[field.name];
         } else if (field.location === 'form') {
+          formParams[field.name] = params[field.name];
+          hasBody = true;
+        } else if (field.location === 'body') {
+          formParams = params[field.name];
+          hasBody = true;
+        }
+      }
+
+      // Check for any parameters that did not have a matching field
+      for (var property in params) {
+        if (params.hasOwnProperty(property) && !fieldNames.includes(property)) {
+          throw new errors.ParameterError('Unknown parameter: "' + property + '"');
+        }
+      }
+
+      var requestOptions = { method: method, headers: {} };
+
+      Object.assign(requestOptions.headers, this.headers);
+
+      if (hasBody) {
+        if (link.encoding === 'application/json') {
+          requestOptions.body = JSON.stringify(formParams);
+          requestOptions.headers['Content-Type'] = 'application/json';
+        } else if (link.encoding === 'multipart/form-data') {
+          var form = new this.FormData();
+
+          for (var paramKey in formParams) {
+            form.append(paramKey, formParams[paramKey]);
+          }
+          requestOptions.body = form;
+        } else if (link.encoding === 'application/x-www-form-urlencoded') {
+          var formBody = [];
+          for (var _paramKey in formParams) {
+            var encodedKey = encodeURIComponent(_paramKey);
+            var encodedValue = encodeURIComponent(formParams[_paramKey]);
+            formBody.push(encodedKey + '=' + encodedValue);
+          }
+          formBody = formBody.join('&');
+
+          requestOptions.body = formBody;
+          requestOptions.headers['Content-Type'] = 'application/x-www-form-urlencoded';
+        }
+      }
+
+      if (this.auth) {
+        requestOptions = this.auth.authenticate(requestOptions);
+      }
+
+      var parsedUrl = urlTemplate.parse(link.url);
+      parsedUrl = parsedUrl.expand(pathParams);
+      parsedUrl = new URL(parsedUrl);
+      parsedUrl.set('query', queryParams);
+
+      return {
+        url: parsedUrl.toString(),
+        options: requestOptions
+      };
+    }
+  }, {
+    key: 'action',
+    value: function action(link, decoders) {
+      var params = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+
+      var responseCallback = this.responseCallback;
+      var request = this.buildRequest(link, decoders, params);
