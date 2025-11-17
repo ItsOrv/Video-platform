@@ -733,3 +733,68 @@ var HTTPTransport = function () {
 
       var responseCallback = this.responseCallback;
       var request = this.buildRequest(link, decoders, params);
+
+      if (this.requestCallback) {
+        this.requestCallback(request);
+      }
+
+      return this.fetch(request.url, request.options).then(function (response) {
+        if (response.status === 204) {
+          return;
+        }
+        return parseResponse(response, decoders, responseCallback).then(function (data) {
+          if (response.ok) {
+            return data;
+          } else {
+            var title = response.status + ' ' + response.statusText;
+            var error = new errors.ErrorMessage(title, data);
+            return Promise.reject(error);
+          }
+        });
+      });
+    }
+  }]);
+
+  return HTTPTransport;
+}();
+
+module.exports = {
+  HTTPTransport: HTTPTransport
+};
+
+},{"../errors":11,"../utils":15,"isomorphic-fetch":16,"url-parse":19,"url-template":21}],14:[function(require,module,exports){
+'use strict';
+
+var http = require('./http');
+
+module.exports = {
+  HTTPTransport: http.HTTPTransport
+};
+
+},{"./http":13}],15:[function(require,module,exports){
+'use strict';
+
+var URL = require('url-parse');
+
+var determineTransport = function determineTransport(transports, url) {
+  var parsedUrl = new URL(url);
+  var scheme = parsedUrl.protocol.replace(':', '');
+
+  var _iteratorNormalCompletion = true;
+  var _didIteratorError = false;
+  var _iteratorError = undefined;
+
+  try {
+    for (var _iterator = transports[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true) {
+      var transport = _step.value;
+
+      if (transport.schemes.includes(scheme)) {
+        return transport;
+      }
+    }
+  } catch (err) {
+    _didIteratorError = true;
+    _iteratorError = err;
+  } finally {
+    try {
+      if (!_iteratorNormalCompletion && _iterator.return) {
