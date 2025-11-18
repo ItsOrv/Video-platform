@@ -798,3 +798,68 @@ var determineTransport = function determineTransport(transports, url) {
   } finally {
     try {
       if (!_iteratorNormalCompletion && _iterator.return) {
+        _iterator.return();
+      }
+    } finally {
+      if (_didIteratorError) {
+        throw _iteratorError;
+      }
+    }
+  }
+
+  throw Error('Unsupported scheme in URL: ' + url);
+};
+
+var negotiateDecoder = function negotiateDecoder(decoders, contentType) {
+  if (contentType === undefined || contentType === null) {
+    return decoders[0];
+  }
+
+  var fullType = contentType.toLowerCase().split(';')[0].trim();
+  var mainType = fullType.split('/')[0] + '/*';
+  var wildcardType = '*/*';
+  var acceptableTypes = [fullType, mainType, wildcardType];
+
+  var _iteratorNormalCompletion2 = true;
+  var _didIteratorError2 = false;
+  var _iteratorError2 = undefined;
+
+  try {
+    for (var _iterator2 = decoders[Symbol.iterator](), _step2; !(_iteratorNormalCompletion2 = (_step2 = _iterator2.next()).done); _iteratorNormalCompletion2 = true) {
+      var decoder = _step2.value;
+
+      if (acceptableTypes.includes(decoder.mediaType)) {
+        return decoder;
+      }
+    }
+  } catch (err) {
+    _didIteratorError2 = true;
+    _iteratorError2 = err;
+  } finally {
+    try {
+      if (!_iteratorNormalCompletion2 && _iterator2.return) {
+        _iterator2.return();
+      }
+    } finally {
+      if (_didIteratorError2) {
+        throw _iteratorError2;
+      }
+    }
+  }
+
+  throw Error('Unsupported media in Content-Type header: ' + contentType);
+};
+
+var csrfSafeMethod = function csrfSafeMethod(method) {
+  // these HTTP methods do not require CSRF protection
+  return (/^(GET|HEAD|OPTIONS|TRACE)$/.test(method)
+  );
+};
+
+module.exports = {
+  determineTransport: determineTransport,
+  negotiateDecoder: negotiateDecoder,
+  csrfSafeMethod: csrfSafeMethod
+};
+
+},{"url-parse":19}],16:[function(require,module,exports){
