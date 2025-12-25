@@ -79,3 +79,68 @@
         }
 
         .category-card:hover {
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        .video-card {
+            perspective: 1000px;
+        }
+
+        .video-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .video-card:hover .video-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            backface-visibility: hidden;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="custom-scroll">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-8">
+                    <a href="/" class="flex items-center space-x-2">
+                        <span class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-500">
+                            Orv Hub
+                        </span>
+                    </a>
+                    <div class="hidden md:flex items-center space-x-6">
+                        <a href="/browse" class="text-gray-300 hover:text-white transition-colors">Browse</a>
+                        <a href="/categories" class="text-gray-300 hover:text-white transition-colors">Categories</a>
+                        <a href="/live" class="text-gray-300 hover:text-white transition-colors">Live</a>
+                        <a href="/trending" class="text-gray-300 hover:text-white transition-colors">Trending</a>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-6">
+                    <div class="relative hidden md:block">
+                        <input type="search" 
+                               class="w-72 px-4 py-2 rounded-full bg-gray-900 border border-gray-700 focus:border-indigo-500 focus:outline-none"
+                               placeholder="Search for videos...">
+                        <i class="fas fa-search absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <button class="px-6 py-2 rounded-full bg-gray-800 hover:bg-gray-700 transition-colors">
+                            <a href="/sign-in">Sign In</a>
+                        </button>
+                        <button class="px-6 py-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 transition-colors">
+                            <a href="/get-started">Get Started</a>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
