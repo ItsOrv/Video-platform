@@ -144,3 +144,68 @@
         </div>
     </nav>
 
+    <!-- Hero Section -->
+    <section class="hero-gradient min-h-screen flex items-center pt-20 px-6">
+        <div class="container mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <h1 class="text-5xl lg:text-7xl font-bold leading-tight">
+                        Stream Your Favorite
+                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-500">
+                            Content
+                        </span>
+                    </h1>
+                    <p class="text-xl text-gray-300 max-w-xl">
+                        Access thousands of premium videos, exclusive content, and live streams. Join our community of millions.
+                    </p>
+                    <div class="flex items-center space-x-6">
+                        <button class="px-8 py-3 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 transition-colors text-lg font-semibold">
+                            <a href="/get-started">Start Watching</a>
+                        </button>
+                        <button class="px-8 py-3 rounded-full border border-gray-700 hover:border-indigo-500 transition-colors text-lg font-semibold">
+                            <a href="/learn-more">Learn More</a>
+                        </button>
+                    </div>
+                </div>
+                <div class="hidden lg:block animate-float">
+                    <!-- Placeholder for hero image or video preview -->
+                    <div class="rounded-2xl overflow-hidden premium-glow">
+                        <video 
+                            class="w-full h-full object-cover"
+                            poster="/path/to/poster.jpg"
+                            muted
+                            loop>
+                            <source src="{{ featured_video.url }}" type="video/mp4">
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="py-20 px-6">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold mb-12">Popular Categories</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                {% for category in categories %}
+                <div class="category-card glass-effect rounded-xl p-6 text-center">
+                    <i class="{{ category.icon }} text-4xl mb-4 text-indigo-500"></i>
+                    <h3 class="text-xl font-semibold mb-2">{{ category.name }}</h3>
+                    <p class="text-gray-400">{{ category.video_count }} videos</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Grid -->
+    <section class="py-20 px-6 bg-gray-900">
+        <div class="container mx-auto">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-3xl font-bold">Trending Now</h2>
+                <div class="flex space-x-4">
+                    <button class="p-2 rounded-full bg-gray-800 hover:bg-gray-700">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="p-2 rounded-full bg-gray-800 hover:bg-gray-700">
