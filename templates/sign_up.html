@@ -76,3 +76,52 @@
         </div>
     </nav>
 
+    <!-- Sign Up Section -->
+    <section class="min-h-screen flex items-center justify-center px-6">
+        <div class="glass-effect rounded-2xl shadow-lg p-8 max-w-lg w-full">
+            <h1 class="text-4xl font-bold text-center mb-6">
+                Join 
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-500">Orv Hub</span>
+            </h1>
+            <p class="text-gray-400 text-center mb-8">
+                Create your account to explore premium content and features.
+            </p>
+            <form action="/sign-up" method="POST" class="space-y-6">
+                <div>
+                    <label for="username" class="block text-gray-400 mb-2">Username</label>
+                    <input type="text" id="username" name="username" required 
+                        class="w-full px-4 py-2 rounded-full bg-gray-900 border border-gray-700 focus:border-indigo-500 focus:outline-none">
+                </div>
+                <div>
+                    <label for="email" class="block text-gray-400 mb-2">Email Address</label>
+                    <input type="email" id="email" name="email" required 
+                        class="w-full px-4 py-2 rounded-full bg-gray-900 border border-gray-700 focus:border-indigo-500 focus:outline-none">
+                </div>
+                <div>
+                    <label for="password" class="block text-gray-400 mb-2">Password</label>
+                    <input type="password" id="password" name="password" required 
+                        class="w-full px-4 py-2 rounded-full bg-gray-900 border border-gray-700 focus:border-indigo-500 focus:outline-none">
+                </div>
+                <div>
+                    <label for="confirm-password" class="block text-gray-400 mb-2">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm_password" required 
+                        class="w-full px-4 py-2 rounded-full bg-gray-900 border border-gray-700 focus:border-indigo-500 focus:outline-none">
+                </div>
+                <div class="flex items-center">
+                    <label class="flex items-center text-gray-400">
+                        <input type="checkbox" class="form-checkbox text-indigo-500" required>
+                        <span class="ml-2">I agree to the <a href="/terms" class="text-indigo-500 hover:text-indigo-400">Terms and Conditions</a></span>
+                    </label>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-lg font-semibold transition-colors">
+                    Sign Up
+                </button>
+            </form>
+            <p class="text-center text-gray-400 mt-8">
+                Already have an account? 
+                <a href="/sign-in" class="text-indigo-500 hover:text-indigo-400">Sign In</a>
+            </p>
+        </div>
+    </section>
+</body>
+</html>
