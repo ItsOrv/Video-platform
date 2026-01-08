@@ -24,3 +24,7 @@ class Migration(migrations.Migration):
                 ('thumbnail', models.ImageField(upload_to='videos/thumbnails/')),
                 ('uploaded_at', models.DateTimeField(auto_now_add=True)),
                 ('is_premium', models.BooleanField(default=False)),
+                ('uploaded_by', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='videos', to=settings.AUTH_USER_MODEL)),
+            ],
+        ),
+    ]
