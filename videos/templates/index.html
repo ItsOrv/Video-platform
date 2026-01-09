@@ -32,3 +32,68 @@
 
         .navbar ul {
             list-style-type: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar li {
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar li:hover {
+            color: #bbb;
+            cursor: pointer;
+        }
+
+        .navbar li a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+    /* Welcome Text */
+    .welcome-text {
+        font-size: 3rem;
+        font-weight: 700;
+        text-align: center;
+        color: #fff;
+        letter-spacing: 2px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        margin-top: 100px; /* to create space below the navbar */
+        margin-bottom: 50px;
+        white-space: nowrap; /* Prevent text from breaking to the next line */
+        overflow: hidden; /* Optional: Prevent content from overflowing */
+        text-overflow: ellipsis; /* Optional: Add ellipsis if text overflows */
+    }
+
+        /* Movie Cards */
+        .movie-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin-top: 30px;
+            margin-bottom: 50px;
+        }
+
+        .movie-card {
+            position: relative;
+            width: 100%;
+            max-width: 1280px;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            background-color: #1f1f1f;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
