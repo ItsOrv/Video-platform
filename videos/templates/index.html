@@ -162,3 +162,68 @@
             opacity: 0.7;
             letter-spacing: 1px;
         }
+
+        .footer-text a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .footer-text a:hover {
+            color: #bbb;
+        }
+
+        @media (max-width: 768px) {
+            .welcome-text {
+                font-size: 2.5rem; /* Adjust font size for smaller screens */
+                letter-spacing: 1px; /* Adjust letter spacing for smaller screens */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#videos">Videos</a></li>
+            <li><a href="#">Categories</a></li>
+            <li><a href="#">Live</a></li>
+            <li><a href="#">Community</a></li>
+            <li><a href="#">Photos & GIFs</a></li>
+        </ul>
+    </div>
+
+    <!-- Welcome Text -->
+    <div class="welcome-text">Welcome to Orv Hub</div>
+
+    <!-- Movie Container -->
+    <div class="movie-container">
+        <!-- Movie 1 -->
+        <div class="movie-card">
+            <video autoplay muted loop id="video1">
+                <source src="Screencast from 2024-12-16 22-32-24.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="movie-overlay">
+                <button class="payment-button" onclick="goToPaymentPage()">Pay $10 to Watch Full Video</button>
+            </div>
+        </div>
+        <!-- Movie 2 -->
+        <div class="movie-card">
+            <video autoplay muted loop id="video2">
+                <source src="3.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="movie-overlay">
+                <button class="payment-button" onclick="goToPaymentPage()">Pay $10 to Watch Full Video</button>
+            </div>
+        </div>
+        <!-- Movie 2 -->
+        <div class="movie-card">
+            <video autoplay muted loop id="video2">
+                <source src="3.mp4" type="video/mp4">
+                Your browser does not support the video tag.
