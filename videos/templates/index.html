@@ -227,3 +227,56 @@
             <video autoplay muted loop id="video2">
                 <source src="3.mp4" type="video/mp4">
                 Your browser does not support the video tag.
+            </video>
+            <div class="movie-overlay">
+                <button class="payment-button" onclick="goToPaymentPage()">Pay $10 to Watch Full Video</button>
+            </div>
+        </div>
+        <!-- Movie 2 -->
+        <div class="movie-card">
+            <video autoplay muted loop id="video2">
+                <source src="3.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="movie-overlay">
+                <button class="payment-button" onclick="goToPaymentPage()">Pay $10 to Watch Full Video</button>
+            </div>
+        </div>
+        <!-- Movie 2 -->
+        <div class="movie-card">
+            <video autoplay muted loop id="video2">
+                <source src="3.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="movie-overlay">
+                <button class="payment-button" onclick="goToPaymentPage()">Pay $10 to Watch Full Video</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Text -->
+    <div class="footer-text">
+        <p>© 2024 Orv Hub. All Rights Reserved. <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+    </div>
+
+
+    <script>
+        // Function to play the sound when mouse is over the video
+        const videos = document.querySelectorAll('video');
+        videos.forEach(video => {
+            video.addEventListener('mouseover', () => {
+                video.muted = false;  // Unmute the video
+            });
+            video.addEventListener('mouseout', () => {
+                video.muted = true;  // Mute the video again
+            });
+        });
+
+
+        function goToPaymentPage() {
+            window.location.href = "payment-page.html"; // Redirect to the payment page
+        }
+    </script>
+
+</body>
+</html>
