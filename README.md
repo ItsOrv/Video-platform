@@ -45,3 +45,68 @@ Video-platform/
 ├── videos/            # Video content management
 ├── payments/          # Payment processing
 ├── categories/        # Category management
+├── tags/              # Tagging system
+├── moderation/        # Content moderation
+├── analytics/         # Analytics and reporting
+├── templates/         # HTML templates
+├── static/            # Static files (CSS, JS, images)
+├── media/             # User uploaded media files
+├── video_platform/    # Main project configuration
+└── manage.py          # Django management script
+```
+
+## Installation
+
+### Prerequisites
+
+- Python 3.8 or higher
+- pip
+- virtualenv (recommended)
+
+### Setup Instructions
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd Video-platform
+   ```
+
+2. **Create and activate virtual environment**
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
+
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Run migrations**
+   ```bash
+   python manage.py makemigrations
+   python manage.py migrate
+   ```
+
+5. **Create superuser (optional)**
+   ```bash
+   python manage.py createsuperuser
+   ```
+
+6. **Collect static files**
+   ```bash
+   python manage.py collectstatic
+   ```
+
+7. **Run development server**
+   ```bash
+   python manage.py runserver
+   ```
+
+The application will be available at `http://localhost:8000`
+
+## Configuration
+
+### Environment Variables
+
+Create a `.env` file in the project root for environment-specific settings:
