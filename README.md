@@ -110,3 +110,69 @@ The application will be available at `http://localhost:8000`
 ### Environment Variables
 
 Create a `.env` file in the project root for environment-specific settings:
+
+```env
+SECRET_KEY=your-secret-key-here
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+DATABASE_URL=sqlite:///db.sqlite3
+```
+
+### Database Configuration
+
+The project is configured to use SQLite by default for development. For production, update the database settings in `video_platform/settings.py` to use PostgreSQL or your preferred database.
+
+## API Endpoints
+
+The platform includes REST API endpoints for:
+
+- User authentication (`/api/auth/`)
+- Video management (`/api/videos/`)
+- Category listing (`/api/categories/`)
+- Payment processing (`/api/payments/`)
+
+API documentation is available when running the development server.
+
+## Development
+
+### Running Tests
+
+```bash
+python manage.py test
+```
+
+### Code Style
+
+Follow PEP 8 guidelines for Python code. Use Django's coding style for templates and views.
+
+### Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## Deployment
+
+### Production Checklist
+
+- [ ] Set `DEBUG = False` in settings
+- [ ] Configure proper `ALLOWED_HOSTS`
+- [ ] Set up production database (PostgreSQL recommended)
+- [ ] Configure static file serving (WhiteNoise or CDN)
+- [ ] Set up media file storage (AWS S3 or similar)
+- [ ] Configure email backend
+- [ ] Set up SSL/HTTPS
+- [ ] Configure Celery and Redis for background tasks
+- [ ] Set up monitoring and logging
+
+### Recommended Production Stack
+
+- **Web Server**: Gunicorn or uWSGI
+- **Reverse Proxy**: Nginx
+- **Database**: PostgreSQL
+- **Cache**: Redis
+- **Media Storage**: AWS S3 or similar
+- **Task Queue**: Celery with Redis broker
+
