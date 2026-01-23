@@ -4,3 +4,6 @@ from . import views
 app_name = 'analytics'
 
 urlpatterns = [
+    # Define your analytics-related URLs here
+]
+
