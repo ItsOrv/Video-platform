@@ -82,3 +82,69 @@
 
         @keyframes pulse-glow {
             0%, 100% {
+                box-shadow: 0 0 10px rgba(245, 87, 108, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(245, 87, 108, 0.8);
+            }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .filter-btn {
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: var(--primary-gradient);
+            border-color: transparent;
+        }
+
+        /* Search Input Styling */
+        #searchInput {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: #ffffff !important;
+        }
+
+        #searchInput::placeholder {
+            color: rgba(156, 163, 175, 1) !important;
+        }
+
+        #searchInput:focus {
+            background: rgba(255, 255, 255, 0.08) !important;
+            border-color: #667eea !important;
+            color: #ffffff !important;
+        }
+
+        #searchInput:-webkit-autofill,
+        #searchInput:-webkit-autofill:hover,
+        #searchInput:-webkit-autofill:focus {
+            -webkit-text-fill-color: #ffffff !important;
+            -webkit-box-shadow: 0 0 0px 1000px rgba(10, 10, 15, 0.8) inset !important;
+            box-shadow: 0 0 0px 1000px rgba(10, 10, 15, 0.8) inset !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        }
+
+        /* Skeleton Loaders */
+        .skeleton {
+            background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
