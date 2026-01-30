@@ -279,3 +279,68 @@
                     </span>
                 </a>
                 <div class="hidden md:flex items-center space-x-8">
+                    <a href="/browse" class="nav-link active text-white font-medium">Browse</a>
+                    <a href="/categories" class="nav-link text-gray-300 hover:text-white font-medium">Categories</a>
+                    <a href="/live" class="nav-link text-gray-300 hover:text-white font-medium">Live</a>
+                    <a href="/trending" class="nav-link text-gray-300 hover:text-white font-medium">Trending</a>
+                </div>
+                <a href="/sign-in" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all font-medium">
+                    Sign In
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 min-h-screen">
+        <div class="container mx-auto max-w-7xl">
+            <div class="mb-8 lg:mb-12">
+                <h1 class="text-4xl lg:text-5xl font-black mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
+                    Browse All Videos
+                </h1>
+                <p class="text-gray-400 text-lg">Discover amazing content from our library</p>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="mb-6 sm:mb-8 space-y-4 sm:space-y-6">
+                <!-- Search Bar -->
+                <div class="relative w-full max-w-2xl">
+                    <input 
+                        type="search" 
+                        id="searchInput"
+                        class="w-full px-4 sm:px-5 py-3 pl-11 sm:pl-12 rounded-xl focus:outline-none transition-all touch-manipulation"
+                        placeholder="Search videos..."
+                        autocomplete="off"
+                        style="background: rgba(255, 255, 255, 0.05) !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; color: #ffffff !important; min-height: 44px;">
+                    <i class="fas fa-search absolute left-3 sm:left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <button id="clearSearch" class="absolute right-3 sm:right-4 top-1/2 transform -translate-y-1/2 text-gray-400 active:text-white hidden touch-manipulation min-w-[32px] min-h-[32px] flex items-center justify-center">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <!-- Filters -->
+                <div class="flex flex-wrap gap-2 sm:gap-3 items-center">
+                    <span class="text-xs sm:text-sm text-gray-400 font-medium hidden sm:inline">Filter by:</span>
+                    <button class="filter-btn active px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/5 active:bg-white/10 border border-white/10 font-medium text-xs sm:text-sm touch-manipulation" data-filter="all">
+                        All
+                    </button>
+                    <button class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/5 active:bg-white/10 border border-white/10 font-medium text-xs sm:text-sm touch-manipulation" data-filter="popular">
+                        Popular
+                    </button>
+                    <button class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/5 active:bg-white/10 border border-white/10 font-medium text-xs sm:text-sm touch-manipulation" data-filter="newest">
+                        Newest
+                    </button>
+                    <button class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/5 active:bg-white/10 border border-white/10 font-medium text-xs sm:text-sm touch-manipulation" data-filter="premium">
+                        Premium
+                    </button>
+                    <button class="filter-btn px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/5 active:bg-white/10 border border-white/10 font-medium text-xs sm:text-sm touch-manipulation" data-filter="free">
+                        Free
+                    </button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading justify-center items-center py-20">
+                <div class="text-center">
+                    <div class="spinner border-4 border-white/10 border-t-indigo-500 rounded-full w-12 h-12 mx-auto mb-4 animate-spin"></div>
+                    <p class="text-gray-400">Loading videos...</p>
+                </div>
