@@ -344,3 +344,69 @@
                     <div class="spinner border-4 border-white/10 border-t-indigo-500 rounded-full w-12 h-12 mx-auto mb-4 animate-spin"></div>
                     <p class="text-gray-400">Loading videos...</p>
                 </div>
+            </div>
+
+            <div id="videosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-8">
+                {% for video in videos %}
+                <article class="video-card glass-effect rounded-2xl overflow-hidden group observe-fade" data-video-id="{{ video.id }}" data-is-premium="{{ video.is_premium|lower }}" data-upload-date="{{ video.uploaded_at|date:'Y-m-d' }}">
+                    <div class="relative aspect-video overflow-hidden">
+                        <div class="video-thumbnail w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                            {% if video.thumbnail %}
+                            <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}" class="w-full h-full object-cover">
+                            {% else %}
+                            <i class="fas fa-video text-5xl text-gray-600"></i>
+                            {% endif %}
+                        </div>
+                        <div class="play-overlay">
+                            <div class="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border-2 border-white/30">
+                                <i class="fas fa-play text-white text-xl ml-1"></i>
+                            </div>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 flex flex-col justify-end">
+                            <h3 class="text-lg font-bold mb-2 line-clamp-2">{{ video.title }}</h3>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-400">{{ video.uploaded_at|date:"M d, Y" }}</span>
+                                {% if video.is_premium %}
+                                <span class="premium-badge px-3 py-1 rounded-full text-xs font-bold text-white">
+                                    PREMIUM
+                                </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <p class="text-gray-400 text-sm line-clamp-2">{{ video.description|truncatewords:20 }}</p>
+                    </div>
+                </article>
+                {% empty %}
+                <div class="col-span-full text-center py-20">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-video text-5xl text-gray-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">No videos available yet</h3>
+                    <p class="text-gray-400">Check back later for new content</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Pagination -->
+            <div id="pagination" class="mt-8 sm:mt-12 flex flex-col sm:flex-row justify-center items-center gap-3 sm:gap-4">
+                <button id="prevPage" class="pagination-btn w-full sm:w-auto px-5 py-2.5 rounded-full bg-white/5 active:bg-white/10 border border-white/10 font-medium disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation min-h-[44px] flex items-center justify-center" disabled>
+                    <i class="fas fa-chevron-left mr-2"></i>Previous
+                </button>
+                <div id="pageNumbers" class="flex flex-wrap justify-center gap-2">
+                    <!-- Page numbers will be generated here -->
+                </div>
+                <button id="nextPage" class="pagination-btn w-full sm:w-auto px-5 py-2.5 rounded-full bg-white/5 active:bg-white/10 border border-white/10 font-medium disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation min-h-[44px] flex items-center justify-center">
+                    Next<i class="fas fa-chevron-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Filter and Search functionality
+        let currentFilter = 'all';
+        let currentPage = 1;
+        const videosPerPage = 12;
+        let allVideos = Array.from(document.querySelectorAll('.video-card'));
