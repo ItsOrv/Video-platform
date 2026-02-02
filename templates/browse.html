@@ -410,3 +410,69 @@
         let currentPage = 1;
         const videosPerPage = 12;
         let allVideos = Array.from(document.querySelectorAll('.video-card'));
+        let filteredVideos = [...allVideos];
+
+        // Filter buttons
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                currentPage = 1;
+                filterVideos();
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const clearSearch = document.getElementById('clearSearch');
+        let searchTimeout;
+
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                const query = this.value.toLowerCase().trim();
+                
+                if (query.length > 0) {
+                    clearSearch.classList.remove('hidden');
+                } else {
+                    clearSearch.classList.add('hidden');
+                }
+
+                searchTimeout = setTimeout(() => {
+                    filterVideos();
+                }, 300);
+            });
+        }
+
+        if (clearSearch) {
+            clearSearch.addEventListener('click', function() {
+                searchInput.value = '';
+                this.classList.add('hidden');
+                filterVideos();
+            });
+        }
+
+        function filterVideos() {
+            const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+            
+            filteredVideos = allVideos.filter(video => {
+                // Search filter
+                if (query) {
+                    const title = video.querySelector('h3')?.textContent.toLowerCase() || '';
+                    const description = video.querySelector('p')?.textContent.toLowerCase() || '';
+                    if (!title.includes(query) && !description.includes(query)) {
+                        return false;
+                    }
+                }
+
+                // Category filter
+                if (currentFilter === 'premium' && video.dataset.isPremium !== 'true') {
+                    return false;
+                }
+                if (currentFilter === 'free' && video.dataset.isPremium === 'true') {
+                    return false;
+                }
+                if (currentFilter === 'newest') {
+                    // Sort by date (newest first)
+                    return true;
