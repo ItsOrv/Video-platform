@@ -476,3 +476,68 @@
                 if (currentFilter === 'newest') {
                     // Sort by date (newest first)
                     return true;
+                }
+                if (currentFilter === 'popular') {
+                    // Sort by popularity (you can add view count later)
+                    return true;
+                }
+
+                return true;
+            });
+
+            // Sort if needed
+            if (currentFilter === 'newest') {
+                filteredVideos.sort((a, b) => {
+                    const dateA = new Date(a.dataset.uploadDate);
+                    const dateB = new Date(b.dataset.uploadDate);
+                    return dateB - dateA;
+                });
+            }
+
+            displayVideos();
+            updatePagination();
+        }
+
+        function displayVideos() {
+            const videosGrid = document.getElementById('videosGrid');
+            const start = (currentPage - 1) * videosPerPage;
+            const end = start + videosPerPage;
+            const videosToShow = filteredVideos.slice(start, end);
+
+            // Hide all videos
+            allVideos.forEach(video => {
+                video.style.display = 'none';
+            });
+
+            // Show filtered videos
+            videosToShow.forEach(video => {
+                video.style.display = 'block';
+            });
+
+            // Show empty state if no videos
+            if (filteredVideos.length === 0) {
+                videosGrid.innerHTML = `
+                    <div class="col-span-full text-center py-20">
+                        <div class="w-24 h-24 rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-search text-5xl text-gray-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">No videos found</h3>
+                        <p class="text-gray-400">Try adjusting your search or filters</p>
+                    </div>
+                `;
+            }
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredVideos.length / videosPerPage);
+            const pageNumbers = document.getElementById('pageNumbers');
+            const prevBtn = document.getElementById('prevPage');
+            const nextBtn = document.getElementById('nextPage');
+
+            // Update buttons
+            prevBtn.disabled = currentPage === 1;
+            nextBtn.disabled = currentPage >= totalPages || totalPages === 0;
+
+            // Generate page numbers
+            pageNumbers.innerHTML = '';
+            const maxVisiblePages = 5;
