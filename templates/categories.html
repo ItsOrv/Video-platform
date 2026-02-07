@@ -104,67 +104,82 @@
             transform: scale(1.3) rotate(10deg);
         }
 
-        .category-card video {
-            opacity: 0;
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
         }
 
-        .category-card:hover img {
-            opacity: 0;
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
         }
 
-        .category-card:hover video {
-            opacity: 1;
-        }
-
-        .custom-scroll::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-
-        .custom-scroll::-webkit-scrollbar-thumb {
-            background: #4f46e5;
-            border-radius: 3px;
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
         }
     </style>
 </head>
-<body class="custom-scroll">
+<body>
     <!-- Video Background -->
-    <video class="video-bg" autoplay loop muted>
-        <source src="background.mp4" type="video/mp4">
-        Your browser does not support the video tag.
+    <video class="video-bg" autoplay loop muted playsinline>
+        <source src="/static/background.mp4" type="video/mp4">
     </video>
+    <div class="overlay"></div>
 
     <!-- Navigation -->
     <nav class="fixed w-full z-50 glass-effect">
-        <div class="container mx-auto px-6 py-4">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex items-center justify-between">
-                <a href="/" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-500">
-                    Orv Hub
+                <a href="/" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center transform group-hover:rotate-12 transition-transform">
+                        <i class="fas fa-play text-white text-lg"></i>
+                    </div>
+                    <span class="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
+                        Orv Hub
+                    </span>
                 </a>
-                <div class="hidden md:flex items-center space-x-6">
-                    <a href="/browse" class="text-gray-300 hover:text-white transition-colors">Browse</a>
-                    <a href="/categories" class="text-gray-300 hover:text-white transition-colors">Categories</a>
-                    <a href="/live" class="text-gray-300 hover:text-white transition-colors">Live</a>
-                    <a href="/trending" class="text-gray-300 hover:text-white transition-colors">Trending</a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/browse" class="nav-link text-gray-300 hover:text-white font-medium">Browse</a>
+                    <a href="/categories" class="nav-link active text-white font-medium">Categories</a>
+                    <a href="/live" class="nav-link text-gray-300 hover:text-white font-medium">Live</a>
+                    <a href="/trending" class="nav-link text-gray-300 hover:text-white font-medium">Trending</a>
                 </div>
+                <a href="/sign-in" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all font-medium">
+                    Sign In
+                </a>
             </div>
         </div>
     </nav>
 
     <!-- Categories Section -->
-    <section class="min-h-screen flex items-center justify-center px-6 py-20">
-        <div class="container mx-auto">
-            <h2 class="text-4xl font-bold text-center mb-12">Categories</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-                <!-- Loop through 10 categories -->
-                <div class="category-card">
-                    <img src="/path/to/your-image.jpg" alt="Category Image">
-                    <video muted loop>
-                        <source src="/path/to/your-video.mp4" type="video/mp4">
-                    </video>
+    <section class="min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 py-20">
+        <div class="container mx-auto max-w-7xl">
+            <div class="text-center mb-12 lg:mb-16">
+                <h2 class="text-4xl lg:text-5xl font-black mb-4 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
+                    Explore Categories
+                </h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Discover content by your favorite genres and interests
+                </p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
+                {% for category in categories %}
+                <div class="category-card glass-effect rounded-2xl p-6 lg:p-8 text-center relative z-10">
+                    <div class="icon mb-4">
+                        <i class="{{ category.icon }} text-5xl lg:text-6xl bg-clip-text text-transparent bg-gradient-to-br from-indigo-400 via-purple-400 to-pink-400"></i>
+                    </div>
+                    <h3 class="text-lg lg:text-xl font-bold mb-2 relative z-10">{{ category.name }}</h3>
+                    <p class="text-gray-400 text-sm relative z-10">{{ category.video_count }} videos</p>
                 </div>
-                <div class="category-card">
-                    <img src="/path/to/your-image.jpg" alt="Category Image">
+                {% empty %}
+                <div class="col-span-full text-center py-20">
                     <video muted loop>
                         <source src="/path/to/your-video.mp4" type="video/mp4">
                     </video>
