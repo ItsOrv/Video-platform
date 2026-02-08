@@ -180,23 +180,13 @@
                 </div>
                 {% empty %}
                 <div class="col-span-full text-center py-20">
-                    <video muted loop>
-                        <source src="/path/to/your-video.mp4" type="video/mp4">
-                    </video>
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-th-large text-5xl text-gray-600"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">No categories available yet</h3>
+                    <p class="text-gray-400">Check back later for categories</p>
                 </div>
-                <div class="category-card">
-                    <img src="/path/to/your-image.jpg" alt="Category Image">
-                    <video muted loop>
-                        <source src="/path/to/your-video.mp4" type="video/mp4">
-                    </video>
-                </div>
-                <div class="category-card">
-                    <img src="/path/to/your-image.jpg" alt="Category Image">
-                    <video muted loop>
-                        <source src="/path/to/your-video.mp4" type="video/mp4">
-                    </video>
-                </div>
-                <!-- Repeat for remaining categories (5-10) -->
+                {% endfor %}
             </div>
         </div>
     </section>
