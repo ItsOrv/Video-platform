@@ -74,31 +74,81 @@
 
         .option-card::before {
             content: '';
-            border-radius: 3px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--primary-gradient);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 0;
         }
 
-        .card-hover:hover {
-            transform: scale(1.05);
+        .option-card:hover::before {
+            opacity: 0.15;
+        }
+
+        .option-card:hover {
+            transform: translateY(-12px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.3);
+        }
+
+        .option-card .icon {
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .option-card:hover .icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
         }
     </style>
 </head>
-<body class="custom-scroll">
+<body>
     <!-- Background Video -->
-    <video class="video-bg" autoplay loop muted>
-        <source src="background.mp4" type="video/mp4">
-        Your browser does not support the video tag.
+    <video class="video-bg" autoplay loop muted playsinline>
+        <source src="/static/background.mp4" type="video/mp4">
     </video>
+    <div class="overlay"></div>
 
     <!-- Navigation -->
     <nav class="fixed w-full z-50 glass-effect">
-        <div class="container mx-auto px-6 py-4">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex items-center justify-between">
-                <a href="/" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-500">
-                    Orv Hub
+                <a href="/" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center transform group-hover:rotate-12 transition-transform">
+                        <i class="fas fa-play text-white text-lg"></i>
+                    </div>
+                    <span class="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
+                        Orv Hub
+                    </span>
                 </a>
-                <div class="flex items-center space-x-6">
-                    <a href="/sign-in" class="px-6 py-2 rounded-full bg-gray-800 hover:bg-gray-700 transition-colors">Sign In</a>
-                    <a href="/sign-up" class="px-6 py-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 transition-colors">
+                <div class="flex items-center space-x-4 lg:space-x-6">
+                    <a href="/sign-in" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all font-medium">
+                        Sign In
+                    </a>
+                    <a href="/sign-up" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 text-white font-semibold transition-all">
                         Sign Up
                     </a>
                 </div>
@@ -107,7 +157,7 @@
     </nav>
 
     <!-- Get Started Section -->
-    <section class="min-h-screen flex flex-col items-center justify-center px-6 pt-32">
+    <section class="min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-32 pb-16">
         <h1 class="text-4xl font-bold text-center mb-8">
             Get Started with 
             <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-500">Orv Hub</span>
