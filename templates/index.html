@@ -374,6 +374,72 @@
         .cta-section {
             background: 
                 radial-gradient(circle at 30% 50%, rgba(102, 126, 234, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 50%, rgba(118, 75, 162, 0.2) 0%, transparent 50%);
+        }
+
+        .hero-video-preview {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(102, 126, 234, 0.4);
+        }
+
+        .hero-video-preview::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.3) 0%, rgba(118, 75, 162, 0.3) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .watch-now-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .watch-now-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .watch-now-btn:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        /* Touch-friendly interactions */
+        .touch-manipulation {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .video-card:active {
+                transform: translateY(-4px) scale(1.01);
+            }
+            
+            .btn-primary:active,
+            .btn-secondary:active {
+                transform: scale(0.98);
+            }
+            
+            .category-card:active {
+                transform: translateY(-6px) scale(1.02);
+            }
+            
+            /* Larger touch targets on mobile */
+            a, button {
+                min-height: 44px;
+                min-width: 44px;
             transition: all 0.3s ease;
         }
 
