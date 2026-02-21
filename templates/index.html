@@ -440,6 +440,72 @@
             a, button {
                 min-height: 44px;
                 min-width: 44px;
+            }
+        }
+
+        /* Responsive Typography */
+        @media (max-width: 640px) {
+            h1 { font-size: 2rem !important; }
+            h2 { font-size: 1.75rem !important; }
+            h3 { font-size: 1.5rem !important; }
+            .text-7xl { font-size: 2.5rem !important; }
+            .text-5xl { font-size: 2rem !important; }
+            .text-4xl { font-size: 1.75rem !important; }
+            .text-3xl { font-size: 1.5rem !important; }
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            /* Better spacing on mobile */
+            section {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            /* Stack stats vertically on very small screens */
+            @media (max-width: 480px) {
+                .flex.items-center.space-x-8 {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 1.5rem;
+                }
+            }
+            
+            /* Mobile video cards */
+            .video-card {
+                margin-bottom: 1rem;
+            }
+            
+            /* Mobile buttons */
+            .btn-primary,
+            .btn-secondary {
+                padding: 0.875rem 1.5rem;
+                font-size: 0.875rem;
+                min-height: 44px; /* Touch target size */
+            }
+            
+            /* Mobile search */
+            .search-input {
+                width: 100% !important;
+                max-width: 100%;
+            }
+            
+            /* Mobile hero section */
+            .hero-gradient {
+                min-height: auto;
+                padding-top: 6rem;
+                padding-bottom: 3rem;
+            }
+            
+            /* Mobile grid adjustments */
+            .grid {
+                gap: 1rem;
+            }
+            
+            /* Mobile category cards */
+            .category-card {
+                padding: 1.5rem 1rem;
+            }
             transition: all 0.3s ease;
         }
 
