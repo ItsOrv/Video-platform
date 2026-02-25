@@ -637,6 +637,71 @@
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 40;
+        }
+
+        .mobile-menu-backdrop.active {
+            display: block;
+        }
+
+        /* Swipe to close mobile menu */
+        @media (max-width: 768px) {
+            .mobile-menu {
+                touch-action: pan-y;
+            }
+        }
+
+        /* Video Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .video-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+            z-index: 9998;
+            transform-origin: left;
+            transition: transform 0.1s ease-out;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Intersection Observer Fade In */
+        .observe-fade {
+            opacity: 0;
+            transform: translateY(30px);
             transition: all 0.3s ease;
         }
 
