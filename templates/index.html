@@ -702,32 +702,55 @@
         .observe-fade {
             opacity: 0;
             transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .observe-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Number Counter Animation */
+        .counter {
+            display: inline-block;
+        }
+
+        /* Search Dropdown */
+        .search-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .search-dropdown.active {
+            display: block;
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        /* Hover Video Preview */
+        .video-hover-preview {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 100;
             transition: all 0.3s ease;
         }
 
-        .category-card:hover {
-            transform: translateY(-5px) scale(1.02);
-        }
-
-        .video-card {
-            perspective: 1000px;
-        }
-
-        .video-card-inner {
-            transition: transform 0.6s;
-            transform-style: preserve-3d;
-        }
-
-        .video-card:hover .video-card-inner {
-            transform: rotateY(180deg);
-        }
-
-        .card-front, .card-back {
-            backface-visibility: hidden;
-        }
-
-        .card-back {
-            transform: rotateY(180deg);
+        .video-card:hover .video-hover-preview {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
         }
     </style>
 </head>
