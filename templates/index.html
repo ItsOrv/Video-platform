@@ -755,43 +755,87 @@
     </style>
 </head>
 <body class="custom-scroll">
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 glass-effect">
-        <div class="container mx-auto px-6 py-4">
+    <nav id="navbar" class="fixed w-full z-50 glass-effect">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-8">
-                    <a href="/" class="flex items-center space-x-2">
-                        <span class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-500">
+                <div class="flex items-center space-x-4 lg:space-x-8">
+                    <a href="/" class="flex items-center space-x-2 group">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center transform group-hover:rotate-12 transition-transform">
+                            <i class="fas fa-play text-white text-lg"></i>
+                        </div>
+                        <span class="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
                             Orv Hub
                         </span>
                     </a>
-                    <div class="hidden md:flex items-center space-x-6">
-                        <a href="/browse" class="text-gray-300 hover:text-white transition-colors">Browse</a>
-                        <a href="/categories" class="text-gray-300 hover:text-white transition-colors">Categories</a>
-                        <a href="/live" class="text-gray-300 hover:text-white transition-colors">Live</a>
-                        <a href="/trending" class="text-gray-300 hover:text-white transition-colors">Trending</a>
+                    <div class="hidden lg:flex items-center space-x-8">
+                        <a href="/browse" class="nav-link text-gray-300 hover:text-white font-medium">Browse</a>
+                        <a href="/categories" class="nav-link text-gray-300 hover:text-white font-medium">Categories</a>
+                        <a href="/live" class="nav-link text-gray-300 hover:text-white font-medium">Live</a>
+                        <a href="/trending" class="nav-link text-gray-300 hover:text-white font-medium">Trending</a>
                     </div>
                 </div>
 
-                <div class="flex items-center space-x-6">
+                <div class="flex items-center space-x-3 lg:space-x-6">
+                    <!-- Mobile Search Button -->
+                    <button id="mobileSearchBtn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 active:bg-white/10 transition-all touch-manipulation">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    
+                    <!-- Desktop Search -->
                     <div class="relative hidden md:block">
-                        <input type="search" 
-                               class="w-72 px-4 py-2 rounded-full bg-gray-900 border border-gray-700 focus:border-indigo-500 focus:outline-none"
-                               placeholder="Search for videos...">
-                        <i class="fas fa-search absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        <div class="relative">
+                            <input type="search" 
+                                   id="searchInput"
+                                   class="search-input w-64 lg:w-80 px-5 py-2.5 pl-12 rounded-full focus:outline-none"
+                                   placeholder="Search for videos..."
+                                   autocomplete="off"
+                                   style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #ffffff;">
+                            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                            <div class="search-dropdown" id="searchDropdown">
+                                <div class="p-4">
+                                    <div class="text-gray-400 text-sm">Start typing to search...</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     
-                    <div class="flex items-center space-x-4">
-                        <button class="px-6 py-2 rounded-full bg-gray-800 hover:bg-gray-700 transition-colors">
-                            <a href="/sign-in">Sign In</a>
-                        </button>
-                        <button class="px-6 py-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 transition-colors">
-                            <a href="/get-started">Get Started</a>
-                        </button>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 active:bg-white/10 transition-all touch-manipulation" aria-label="Open menu">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    
+                    <div class="hidden md:flex items-center space-x-3">
+                        <a href="/sign-in" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all font-medium text-sm lg:text-base min-h-[44px] flex items-center">
+                            Sign In
+                        </a>
+                        <a href="/get-started" class="btn-primary px-6 py-2.5 rounded-full text-white font-semibold text-sm lg:text-base relative z-10 min-h-[44px] flex items-center">
+                            <span class="relative z-10">Get Started</span>
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
+        
+        <!-- Mobile Menu Backdrop -->
+        <div id="mobileMenuBackdrop" class="mobile-menu-backdrop"></div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu md:hidden fixed inset-y-0 right-0 bg-gray-900/95 backdrop-blur-xl z-50 p-6 overflow-y-auto">
+            <div class="flex items-center justify-between mb-8">
+                <span class="text-xl font-bold">Menu</span>
+                <button id="closeMobileMenu" class="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 hover:bg-white/10">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                <a href="/browse" class="block px-4 py-3.5 rounded-lg bg-white/5 active:bg-white/10 transition-all min-h-[44px] flex items-center touch-manipulation">Browse</a>
+                <a href="/categories" class="block px-4 py-3.5 rounded-lg bg-white/5 active:bg-white/10 transition-all min-h-[44px] flex items-center touch-manipulation">Categories</a>
+                <a href="/live" class="block px-4 py-3.5 rounded-lg bg-white/5 active:bg-white/10 transition-all min-h-[44px] flex items-center touch-manipulation">Live</a>
+                <a href="/trending" class="block px-4 py-3.5 rounded-lg bg-white/5 active:bg-white/10 transition-all min-h-[44px] flex items-center touch-manipulation">Trending</a>
+                <div class="pt-4 border-t border-white/10 space-y-3">
     </nav>
 
     <!-- Hero Section -->
