@@ -836,34 +836,75 @@
                 <a href="/live" class="block px-4 py-3.5 rounded-lg bg-white/5 active:bg-white/10 transition-all min-h-[44px] flex items-center touch-manipulation">Live</a>
                 <a href="/trending" class="block px-4 py-3.5 rounded-lg bg-white/5 active:bg-white/10 transition-all min-h-[44px] flex items-center touch-manipulation">Trending</a>
                 <div class="pt-4 border-t border-white/10 space-y-3">
+                    <a href="/sign-in" class="block px-4 py-3.5 rounded-lg bg-white/5 active:bg-white/10 transition-all text-center min-h-[44px] flex items-center justify-center touch-manipulation">Sign In</a>
+                    <a href="/get-started" class="block px-4 py-3.5 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 active:from-indigo-600 active:to-purple-600 transition-all text-center font-semibold min-h-[44px] flex items-center justify-center touch-manipulation">Get Started</a>
+                </div>
+            </nav>
+            
+            <!-- Mobile Search (shown when search button clicked) -->
+            <div id="mobileSearch" class="mt-6 hidden">
+                <input type="search" 
+                       id="mobileSearchInput"
+                       class="w-full px-4 py-3 pl-12 rounded-xl focus:outline-none"
+                       placeholder="Search for videos..."
+                       autocomplete="off"
+                       style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #ffffff; min-height: 44px;">
+                <i class="fas fa-search absolute left-8 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+            </div>
+        </div>
+            </div>
+        </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero-gradient min-h-screen flex items-center pt-20 px-6">
-        <div class="container mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="space-y-8">
-                    <h1 class="text-5xl lg:text-7xl font-bold leading-tight">
-                        Stream Your Favorite
-                        <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-500">
-                            Content
-                        </span>
-                    </h1>
-                    <p class="text-xl text-gray-300 max-w-xl">
-                        Access thousands of premium videos, exclusive content, and live streams. Join our community of millions.
-                    </p>
-                    <div class="flex items-center space-x-6">
-                        <button class="px-8 py-3 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 transition-colors text-lg font-semibold">
-                            <a href="/get-started">Start Watching</a>
-                        </button>
-                        <button class="px-8 py-3 rounded-full border border-gray-700 hover:border-indigo-500 transition-colors text-lg font-semibold">
-                            <a href="/learn-more">Learn More</a>
-                        </button>
+    <!-- Hero Section with Featured Video -->
+    <section class="hero-gradient min-h-screen flex items-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="space-y-8 z-10">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 mb-4">
+                            <div class="live-dot"></div>
+                            <span class="text-sm font-semibold">Live Streaming Now</span>
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-7xl font-black leading-tight">
+                            Watch, Stream & 
+                            <span class="block bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
+                                Experience
+                            </span>
+                            Premium Content
+                        </h1>
+                        <p class="text-lg sm:text-xl text-gray-300 max-w-xl leading-relaxed">
+                            Join millions of viewers enjoying thousands of premium videos, exclusive content, and live streams. Start watching instantly!
+                        </p>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+                        <a href="/browse" class="watch-now-btn btn-primary px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-white font-bold text-base sm:text-lg relative z-10 flex items-center justify-center space-x-2 min-h-[48px] touch-manipulation">
+                            <i class="fas fa-play"></i>
+                            <span class="relative z-10">Start Watching Now</span>
+                        </a>
+                        <a href="/live" class="btn-secondary px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-white font-semibold text-base sm:text-lg flex items-center justify-center space-x-2 min-h-[48px] touch-manipulation">
+                            <div class="live-dot"></div>
+                            <span>Watch Live</span>
+                        </a>
+                    </div>
+                    <div class="flex items-center space-x-8 pt-4">
+                        <div class="observe-fade">
+                            <div class="counter text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400" data-target="10000000">0</div>
+                            <div class="text-sm text-gray-400">Active Viewers</div>
+                        </div>
+                        <div class="observe-fade fade-in-up-delay-1">
+                            <div class="counter text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-400" data-target="50000">0</div>
+                            <div class="text-sm text-gray-400">Premium Videos</div>
+                        </div>
+                        <div class="observe-fade fade-in-up-delay-2">
+                            <div class="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-red-400">24/7</div>
+                            <div class="text-sm text-gray-400">Live Streaming</div>
+                        </div>
                     </div>
                 </div>
-                <div class="hidden lg:block animate-float">
-                    <!-- Placeholder for hero image or video preview -->
-                    <div class="rounded-2xl overflow-hidden premium-glow">
+                <div class="hidden lg:block animate-float relative z-10">
+                    {% if featured_videos|length > 0 %}
+                    <div class="hero-video-preview relative">
                         <video 
                             class="w-full h-full object-cover"
                             poster="/path/to/poster.jpg"
