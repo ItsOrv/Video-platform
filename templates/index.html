@@ -1099,6 +1099,20 @@
                                 <i class="fas fa-play text-white text-xl ml-1"></i>
                             </div>
                         </div>
+                        <div class="absolute top-3 left-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-red-500 to-orange-500 text-white flex items-center space-x-1">
+                                <i class="fas fa-fire text-xs"></i>
+                                <span>TRENDING</span>
+                            </span>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-4 flex flex-col justify-end">
+                            <h3 class="text-lg font-bold mb-2 line-clamp-2">{{ video.title }}</h3>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs text-gray-400">{{ video.uploaded_at|date:"M d, Y" }}</span>
+                                {% if video.is_premium %}
+                                <span class="premium-badge px-3 py-1 rounded-full text-xs font-bold text-white">
+                                    PREMIUM
+                                </span>
                                 {% endif %}
                             </div>
                         </div>
@@ -1108,14 +1122,59 @@
             </div>
         </div>
     </section>
+    {% endif %}
 
-    <!-- Premium Section -->
-    <section class="py-20 px-6">
-        <div class="container mx-auto">
-            <div class="glass-effect rounded-2xl p-12 text-center">
-                <h2 class="text-4xl font-bold mb-6">Upgrade to Premium</h2>
-                <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-                    Get access to exclusive content, ad-free viewing, and premium features.
+    <!-- Why Choose Us Section -->
+    <section class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-transparent via-indigo-900/10 to-transparent">
+        <div class="container mx-auto max-w-7xl">
+            <div class="text-center mb-12 lg:mb-16 observe-fade">
+                <h2 class="section-title text-3xl lg:text-4xl font-bold mb-4">Why Choose Orv Hub?</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Experience the best in video streaming</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <div class="feature-card glass-effect rounded-2xl p-8 text-center observe-fade">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-hd-video text-3xl bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">4K Quality</h3>
+                    <p class="text-gray-400">Watch in stunning 4K Ultra HD quality for the best viewing experience</p>
+                </div>
+                <div class="feature-card glass-effect rounded-2xl p-8 text-center observe-fade fade-in-up-delay-1">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-broadcast-tower text-3xl bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-pink-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Live Streaming</h3>
+                    <p class="text-gray-400">Join live events and streams in real-time, anytime, anywhere</p>
+                </div>
+                <div class="feature-card glass-effect rounded-2xl p-8 text-center observe-fade fade-in-up-delay-2">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-pink-500/20 to-red-500/20 flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-mobile-alt text-3xl bg-clip-text text-transparent bg-gradient-to-r from-pink-400 to-red-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Watch Anywhere</h3>
+                    <p class="text-gray-400">Stream on any device - phone, tablet, TV, or computer</p>
+                </div>
+                <div class="feature-card glass-effect rounded-2xl p-8 text-center observe-fade fade-in-up-delay-3">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-ban text-3xl bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-cyan-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Ad-Free</h3>
+                    <p class="text-gray-400">Enjoy uninterrupted viewing with our premium ad-free experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="container mx-auto max-w-7xl">
+            <div class="text-center mb-12 lg:mb-16">
+                <h2 class="section-title text-3xl lg:text-4xl font-bold mb-4">What Our Viewers Say</h2>
+                <p class="text-gray-400 text-lg">Join thousands of satisfied users</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                <div class="testimonial-card glass-effect rounded-2xl p-8">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">
                 </p>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
                     {% for plan in premium_plans %}
