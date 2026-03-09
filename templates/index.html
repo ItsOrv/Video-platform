@@ -1240,37 +1240,69 @@
                 <div class="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-purple-500/10 to-pink-500/10"></div>
                 <div class="relative z-10">
                     <h2 class="text-4xl lg:text-5xl font-black mb-6 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-pink-400">
-                </p>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-                    {% for plan in premium_plans %}
-                    <div class="glass-effect rounded-xl p-6 {% if plan.recommended %}premium-glow{% endif %}">
-                        <h3 class="text-xl font-semibold mb-4">{{ plan.name }}</h3>
-                        <div class="text-3xl font-bold mb-4">${{ plan.price }}<span class="text-lg">/mo</span></div>
-                        <ul class="text-left space-y-3 mb-6">
-                            {% for feature in plan.features %}
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-green-500 mr-2"></i>
-                                {{ feature }}
-                            </li>
-                            {% endfor %}
-                        </ul>
-                        <button class="w-full py-3 rounded-lg {% if plan.recommended %}bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600{% else %}bg-gray-700 hover:bg-gray-600{% endif %} transition-colors">
-                            Select Plan
-                        </button>
+                        Upgrade to Premium
+                    </h2>
+                    <p class="text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
+                        Get access to exclusive content, ad-free viewing, and premium features.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-5xl mx-auto">
+                        {% for plan in premium_plans %}
+                        <div class="plan-card glass-effect rounded-2xl p-8 {% if plan.recommended %}featured{% endif %} relative z-10">
+                            <div class="mb-6">
+                                <h3 class="text-2xl font-bold mb-2">{{ plan.name }}</h3>
+                                <div class="text-4xl lg:text-5xl font-black mb-2 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
+                                    ${{ plan.price }}<span class="text-lg text-gray-400">/mo</span>
+                                </div>
+                            </div>
+                            <ul class="text-left space-y-4 mb-8">
+                                {% for feature in plan.features %}
+                                <li class="flex items-center">
+                                    <i class="fas fa-check-circle text-green-400 mr-3 text-lg"></i>
+                                    <span class="text-gray-300">{{ feature }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                            <button class="w-full py-4 rounded-xl font-bold text-lg transition-all {% if plan.recommended %}btn-primary{% else %}bg-white/5 hover:bg-white/10 border border-white/10{% endif %}">
+                                Select Plan
+                            </button>
+                        </div>
+                        {% endfor %}
                     </div>
-                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="cta-section py-20 lg:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="container mx-auto max-w-4xl text-center">
+            <div class="glass-effect rounded-3xl p-12 lg:p-16">
+                <h2 class="text-4xl lg:text-5xl font-black mb-6 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
+                    Ready to Start Streaming?
+                </h2>
+                <p class="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                    Join millions of viewers and start watching premium content today. No credit card required to start.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="/get-started" class="btn-primary px-10 py-5 rounded-full text-white font-bold text-lg relative z-10">
+                        <span class="relative z-10">Get Started Free</span>
+                    </a>
+                    <a href="/browse" class="btn-secondary px-10 py-5 rounded-full text-white font-semibold text-lg">
+                        Browse Videos
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 py-12 px-6">
-        <div class="container mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+    <footer class="bg-gray-900/50 py-12 lg:py-16 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12">
                 <div>
-                    <h4 class="text-xl font-semibold mb-6">About Orv Hub</h4>
-                    <p class="text-gray-400">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                            <i class="fas fa-play text-white"></i>
                         A premium video streaming platform offering the best content for our users.
                     </p>
                 </div>
