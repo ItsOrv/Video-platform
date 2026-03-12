@@ -1374,3 +1374,68 @@
             const scrollTop = window.pageYOffset;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             const scrollPercent = (scrollTop / docHeight) * 100;
+            
+            if (scrollTop > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            scrollProgress.style.transform = `scaleX(${scrollPercent / 100})`;
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+        const mobileSearch = document.getElementById('mobileSearch');
+        const mobileSearchInput = document.getElementById('mobileSearchInput');
+        
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            mobileMenuBackdrop.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeMobileMenuFunc() {
+            mobileMenu.classList.remove('open');
+            mobileMenuBackdrop.classList.remove('active');
+            document.body.style.overflow = '';
+            if (mobileSearch) {
+                mobileSearch.classList.add('hidden');
+            }
+        }
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', openMobileMenu);
+        }
+        
+        if (closeMobileMenu) {
+            closeMobileMenu.addEventListener('click', closeMobileMenuFunc);
+        }
+
+        // Close mobile menu when clicking backdrop
+        if (mobileMenuBackdrop) {
+            mobileMenuBackdrop.addEventListener('click', closeMobileMenuFunc);
+        }
+
+        // Close mobile menu when clicking outside
+        if (mobileMenu) {
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target === mobileMenu) {
+                    closeMobileMenuFunc();
+                }
+            });
+        }
+
+        // Mobile search toggle
+        if (mobileSearchBtn && mobileSearch) {
+            mobileSearchBtn.addEventListener('click', () => {
+                mobileSearch.classList.toggle('hidden');
+                if (!mobileSearch.classList.contains('hidden') && mobileSearchInput) {
+                    setTimeout(() => mobileSearchInput.focus(), 100);
+                }
+            });
+        }
