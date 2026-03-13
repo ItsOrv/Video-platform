@@ -1439,3 +1439,69 @@
                 }
             });
         }
+
+        // Close menu on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+                closeMobileMenuFunc();
+            }
+        });
+
+        // Swipe to close mobile menu
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        if (mobileMenu) {
+            mobileMenu.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            
+            mobileMenu.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, { passive: true });
+        }
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                // Swipe left - close menu
+                closeMobileMenuFunc();
+            }
+        }
+
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchDropdown = document.getElementById('searchDropdown');
+        
+        if (searchInput) {
+            let searchTimeout;
+            searchInput.addEventListener('input', (e) => {
+                clearTimeout(searchTimeout);
+                const query = e.target.value.trim();
+                
+                if (query.length > 0) {
+                    searchTimeout = setTimeout(() => {
+                        // Simulate search (replace with actual API call)
+                        searchDropdown.innerHTML = `
+                            <div class="p-4">
+                                <div class="text-gray-400 text-sm mb-2">Searching for "${query}"...</div>
+                                <div class="space-y-2">
+                                    <div class="p-3 rounded-lg bg-white/5 hover:bg-white/10 cursor-pointer">
+                                        <div class="font-semibold">Video Result 1</div>
+                                        <div class="text-sm text-gray-400">Matching video title</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        searchDropdown.classList.add('active');
+                    }, 300);
+                } else {
+                    searchDropdown.classList.remove('active');
+                }
+            });
+            
+            // Close dropdown when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
+                    searchDropdown.classList.remove('active');
