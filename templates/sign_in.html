@@ -171,18 +171,23 @@
 <body>
     <!-- Video Background -->
     <video class="video-bg" autoplay loop muted playsinline>
-        <source src="background.mp4" type="video/mp4">
-        Your browser does not support the video tag.
+        <source src="/static/background.mp4" type="video/mp4">
     </video>
+    <div class="overlay"></div>
 
     <!-- Navigation -->
     <nav class="fixed w-full z-50 glass-effect">
-        <div class="container mx-auto px-6 py-4">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex items-center justify-between">
-                <a href="/" class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-500">
-                    Orv Hub
+                <a href="/" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center transform group-hover:rotate-12 transition-transform">
+                        <i class="fas fa-play text-white text-lg"></i>
+                    </div>
+                    <span class="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
+                        Orv Hub
+                    </span>
                 </a>
-                <a href="/get-started" class="px-6 py-2 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 hover:from-indigo-600 hover:to-purple-600 transition-colors">
+                <a href="/get-started" class="px-6 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all font-medium">
                     Get Started
                 </a>
             </div>
@@ -190,25 +195,63 @@
     </nav>
 
     <!-- Sign In Section -->
-    <section class="min-h-screen flex items-center justify-center px-6">
-        <div class="glass-effect rounded-2xl shadow-lg p-8 max-w-lg w-full">
-            <h1 class="text-4xl font-bold text-center mb-6">
-                Welcome Back to 
-                <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-500">Orv Hub</span>
-            </h1>
-            <p class="text-gray-400 text-center mb-8">
-                Sign in to access your account and enjoy premium content.
-            </p>
-            <form action="/sign-in" method="POST" class="space-y-6">
-                <div>
-                    <label for="email" class="block text-gray-400 mb-2">Email Address</label>
-                    <input type="email" id="email" name="email" required 
-                        class="w-full px-4 py-2 rounded-full bg-gray-900 border border-gray-700 focus:border-indigo-500 focus:outline-none">
+    <section class="min-h-screen flex items-center justify-center px-4 sm:px-6 py-20">
+        <div class="glass-effect rounded-3xl shadow-2xl p-8 sm:p-10 lg:p-12 max-w-md w-full animate-slide-in">
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-user text-white text-2xl"></i>
                 </div>
+                <h1 class="text-3xl sm:text-4xl font-black mb-3">
+                    Welcome Back
+                </h1>
+                <p class="text-gray-400 text-lg">
+                    Sign in to access your account and enjoy premium content
+                </p>
+            </div>
+
+            <form action="/sign-in/" method="POST" class="space-y-6">
+                {% csrf_token %}
+                
                 <div>
-                    <label for="password" class="block text-gray-400 mb-2">Password</label>
-                    <input type="password" id="password" name="password" required 
-                        class="w-full px-4 py-2 rounded-full bg-gray-900 border border-gray-700 focus:border-indigo-500 focus:outline-none">
+                    <label for="email" class="block text-sm font-semibold text-gray-300 mb-2">
+                        Email Address
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-envelope text-gray-500"></i>
+                        </div>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required 
+                            class="form-input w-full pl-12 pr-4 py-3.5 rounded-xl text-white placeholder-gray-500 focus:outline-none"
+                            placeholder="your@email.com"
+                            autocomplete="email"
+                        >
+                    </div>
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-gray-300 mb-2">
+                        Password
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-lock text-gray-500"></i>
+                        </div>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            required 
+                            class="form-input w-full pl-12 pr-12 py-3.5 rounded-xl text-white placeholder-gray-500 focus:outline-none"
+                            placeholder="••••••••"
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="absolute inset-y-0 right-0 pr-4 flex items-center" onclick="togglePassword()">
+                            <i class="fas fa-eye text-gray-500 hover:text-gray-300 cursor-pointer" id="toggleIcon"></i>
+                        </button>
                 </div>
                 <div class="flex items-center justify-between">
                     <label class="flex items-center text-gray-400">
