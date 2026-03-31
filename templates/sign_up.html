@@ -241,21 +241,77 @@
                     </label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-user text-gray-500"></i>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            required 
+                            class="form-input w-full pl-12 pr-4 py-3.5 rounded-xl text-white placeholder-gray-500 focus:outline-none"
+                            placeholder="johndoe"
+                            autocomplete="username"
+                            minlength="3"
+                        >
+                    </div>
+                    <div class="error-message" id="usernameError"></div>
                 </div>
+
                 <div>
-                    <label for="email" class="block text-gray-400 mb-2">Email Address</label>
-                    <input type="email" id="email" name="email" required 
-                        class="w-full px-4 py-2 rounded-full bg-gray-900 border border-gray-700 focus:border-indigo-500 focus:outline-none">
+                    <label for="email" class="block text-sm font-semibold text-gray-300 mb-2">
+                        Email Address
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-envelope text-gray-500"></i>
+                        </div>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required 
+                            class="form-input w-full pl-12 pr-4 py-3.5 rounded-xl text-white placeholder-gray-500 focus:outline-none"
+                            placeholder="your@email.com"
+                            autocomplete="email"
+                        >
+                    </div>
+                    <div class="error-message" id="emailError"></div>
                 </div>
+
                 <div>
-                    <label for="password" class="block text-gray-400 mb-2">Password</label>
-                    <input type="password" id="password" name="password" required 
-                        class="w-full px-4 py-2 rounded-full bg-gray-900 border border-gray-700 focus:border-indigo-500 focus:outline-none">
+                    <label for="password" class="block text-sm font-semibold text-gray-300 mb-2">
+                        Password
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-lock text-gray-500"></i>
+                        </div>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            required 
+                            class="form-input w-full pl-12 pr-12 py-3.5 rounded-xl text-white placeholder-gray-500 focus:outline-none"
+                            placeholder="••••••••"
+                            autocomplete="new-password"
+                            minlength="8"
+                            oninput="checkPasswordStrength()"
+                        >
+                        <button type="button" class="absolute inset-y-0 right-0 pr-4 flex items-center" onclick="togglePassword('password')">
+                            <i class="fas fa-eye text-gray-500 hover:text-gray-300 cursor-pointer" id="toggleIcon1"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength" id="passwordStrength"></div>
+                    <div class="error-message" id="passwordError"></div>
                 </div>
+
                 <div>
-                    <label for="confirm-password" class="block text-gray-400 mb-2">Confirm Password</label>
-                    <input type="password" id="confirm-password" name="confirm_password" required 
-                        class="w-full px-4 py-2 rounded-full bg-gray-900 border border-gray-700 focus:border-indigo-500 focus:outline-none">
+                    <label for="confirm-password" class="block text-sm font-semibold text-gray-300 mb-2">
+                        Confirm Password
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fas fa-lock text-gray-500"></i>
                 </div>
                 <div class="flex items-center">
                     <label class="flex items-center text-gray-400">
