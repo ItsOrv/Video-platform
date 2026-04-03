@@ -385,5 +385,70 @@
             
             if (passwordInput.type === 'password') {
                 passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        function checkPasswordStrength() {
+            const password = document.getElementById('password').value;
+            const strengthBar = document.getElementById('passwordStrength');
+            const passwordError = document.getElementById('passwordError');
+            
+            if (password.length === 0) {
+                strengthBar.className = 'password-strength';
+                passwordError.classList.remove('show');
+                return;
+            }
+
+            let strength = 0;
+            if (password.length >= 8) strength++;
+            if (password.match(/[a-z]/) && password.match(/[A-Z]/)) strength++;
+            if (password.match(/\d/)) strength++;
+            if (password.match(/[^a-zA-Z\d]/)) strength++;
+
+            strengthBar.className = 'password-strength';
+            if (strength <= 2) {
+                strengthBar.classList.add('weak');
+                passwordError.textContent = 'Password is too weak';
+                passwordError.classList.add('show');
+            } else if (strength === 3) {
+                strengthBar.classList.add('medium');
+                passwordError.textContent = 'Password is medium strength';
+                passwordError.classList.add('show');
+            } else {
+                strengthBar.classList.add('strong');
+                passwordError.textContent = 'Password is strong';
+                passwordError.classList.add('show');
+            }
+        }
+
+        function checkPasswordMatch() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const confirmPasswordError = document.getElementById('confirmPasswordError');
+            const confirmInput = document.getElementById('confirm-password');
+
+            if (confirmPassword.length === 0) {
+                confirmPasswordError.classList.remove('show');
+                confirmInput.classList.remove('error', 'success');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                confirmPasswordError.textContent = 'Passwords do not match';
+                confirmPasswordError.classList.add('show');
+                confirmInput.classList.add('error');
+                confirmInput.classList.remove('success');
+            } else {
+                confirmPasswordError.textContent = 'Passwords match';
+                confirmPasswordError.classList.add('show');
+                confirmInput.classList.add('success');
+                confirmInput.classList.remove('error');
+            }
 </body>
 </html>
