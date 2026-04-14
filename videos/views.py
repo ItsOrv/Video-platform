@@ -37,3 +37,68 @@ def index(request):
             'price': 19.99,
             'features': ['4K Quality', 'Ad-free viewing', 'All devices', 'Exclusive content'],
             'recommended': True
+        },
+        {
+            'name': 'Ultimate',
+            'price': 29.99,
+            'features': ['4K Quality', 'Ad-free viewing', 'All devices', 'Exclusive content', 'Live events'],
+            'recommended': False
+        }
+    ]
+    
+    # Live streams data (mock for now)
+    live_streams = [
+        {
+            'title': 'Live Gaming Stream',
+            'viewers': 1250,
+            'category': 'Gaming',
+            'thumbnail': None
+        },
+        {
+            'title': 'Music Concert Live',
+            'viewers': 3200,
+            'category': 'Music',
+            'thumbnail': None
+        }
+    ]
+    
+    context = {
+        'featured_videos': featured_videos,
+        'trending_videos': trending_videos,
+        'videos': all_videos,
+        'categories': categories,
+        'premium_plans': premium_plans,
+        'live_streams': live_streams,
+    }
+    return render(request, 'index.html', context)
+
+def browse(request):
+    try:
+        videos = Video.objects.filter(is_active=True)[:24]
+    except:
+        videos = []
+    context = {'videos': videos}
+    # Use template from main templates directory
+    return render(request, 'browse.html', context)
+
+def trending(request):
+    try:
+        videos = Video.objects.filter(is_active=True).order_by('-uploaded_at')[:24]
+    except:
+        videos = []
+    context = {'videos': videos}
+    # Use template from main templates directory
+    return render(request, 'trending.html', context)
+
+def live(request):
+    # Use template from main templates directory
+    return render(request, 'live.html')
+
+def get_started(request):
+    return render(request, 'get_started.html')
+
+def handler404(request, exception):
+    return render(request, 'index.html', status=404)
+
+def handler500(request):
+    return render(request, 'index.html', status=500)
