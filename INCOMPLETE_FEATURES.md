@@ -51,3 +51,68 @@ watch_position = models.PositiveIntegerField(default=0, help_text="Watch positio
 **فایل:** `tags/views.py`, `tags/urls.py`
 **وضعیت:** `urls.py` خالی است، `views.py` بررسی نشده
 **نیاز:**
+- View برای لیست تگ‌ها
+- View برای ویدیوهای یک تگ خاص
+- URL patterns
+
+### 7. ماژول Categories - ناقص
+**فایل:** `categories/views.py`, `categories/models.py`
+**وضعیت:** فقط یک view ساده برای لیست، مدل خالی است
+**نیاز:**
+- مدل Category باید در `categories/models.py` باشد (فعلاً در `videos/models.py` است)
+- View برای صفحه جزئیات دسته‌بندی
+- فیلتر ویدیوها بر اساس دسته‌بندی
+
+---
+
+## 🟡 عملکردهای ناقص (Incomplete Features)
+
+### 8. سیستم Live Streaming - فقط Mock Data
+**فایل:** `videos/views.py` خط 105-107, `templates/live.html`
+**وضعیت:** فقط یک template ساده با داده‌های mock
+**نیاز:**
+- مدل LiveStream
+- سیستم streaming واقعی (WebRTC یا HLS)
+- مدیریت وضعیت live/offline
+- نمایش تعداد بینندگان واقعی
+
+### 9. سیستم آپلود ویدیو - وجود ندارد
+**وضعیت:** هیچ view یا API برای آپلود ویدیو وجود ندارد
+**نیاز:**
+- View/API برای آپلود ویدیو
+- اعتبارسنجی فایل (فرمت، اندازه)
+- پردازش ویدیو (thumbnail generation, duration extraction)
+- Progress tracking برای آپلودهای بزرگ
+
+### 10. سیستم پرداخت - بسیار ابتدایی
+**فایل:** `payments/services.py`, `payments/webhooks.py`, `payments/views.py`
+**وضعیت:** 
+- `services.py`: فقط یک mock function
+- `webhooks.py`: فقط یک skeleton
+- `views.py`: خالی
+- `urls.py`: خالی
+**نیاز:**
+- اتصال به gateway پرداخت واقعی (Zarinpal, Stripe, etc.)
+- مدیریت subscription
+- بررسی وضعیت پرداخت
+- Webhook handling برای پرداخت‌های موفق/ناموفق
+- مدیریت اشتراک‌ها و انقضا
+
+### 11. DRM (Digital Rights Management) - خالی
+**فایل:** `videos/drm_utils.py`
+**وضعیت:** فایل خالی است
+**نیاز:**
+- سیستم رمزگذاری ویدیو
+- مدیریت کلیدها
+- بررسی دسترسی کاربر
+
+### 12. Celery Tasks - خالی
+**فایل:** `videos/tasks.py`
+**وضعیت:** فایل خالی است
+**نیاز:**
+- Task برای پردازش ویدیو
+- Task برای تولید thumbnail
+- Task برای ارسال notification
+- Task برای پاکسازی فایل‌های قدیمی
+
+---
