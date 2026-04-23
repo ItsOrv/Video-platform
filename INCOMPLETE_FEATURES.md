@@ -116,3 +116,67 @@ watch_position = models.PositiveIntegerField(default=0, help_text="Watch positio
 - Task برای پاکسازی فایل‌های قدیمی
 
 ---
+
+## 🟢 مشکلات جزئی (Minor Issues)
+
+### 13. Comment Replies در API
+**فایل:** `videos/api_views.py` خط 74-92
+**مشکل:** `CommentListView` فقط کامنت‌های اصلی را برمی‌گرداند، replies را شامل نمی‌شود
+**نیاز:** باید replies را به صورت nested برگرداند
+
+### 14. Playlist Management - ناقص
+**فایل:** `videos/api_views.py`
+**مشکل:** فقط create, add, remove وجود دارد
+**نیاز:**
+- Update playlist (نام، توضیحات، public/private)
+- Delete playlist
+- Reorder videos in playlist
+- Get playlist details API
+
+### 15. User Follow System - بدون View/API
+**فایل:** `videos/models.py` خط 156-162
+**وضعیت:** مدل `UserFollow` وجود دارد اما هیچ view یا API برای آن نیست
+**نیاز:**
+- API برای follow/unfollow
+- View برای لیست followers/following
+- نمایش ویدیوهای کاربران دنبال شده
+
+### 16. Video Management - ناقص
+**مشکل:** هیچ view برای edit یا delete ویدیو وجود ندارد
+**نیاز:**
+- View برای ویرایش ویدیو (title, description, category, tags)
+- View برای حذف ویدیو
+- View برای آپلود ویدیو (مشکل #9)
+- بررسی دسترسی (فقط owner می‌تواند edit/delete کند)
+
+### 17. Search Functionality - فقط API
+**فایل:** `videos/views.py` خط 225-226
+**مشکل:** `search_page` فقط template را render می‌کند، منطق جستجو در API است
+**نیاز:** باید view برای جستجو کامل شود
+
+### 18. Account Views - ناقص
+**فایل:** `accounts/views.py`
+**مشکل:**
+- `register` (خط 30): فقط template render می‌کند، منطق ندارد
+- `login_view` (خط 34): فقط template render می‌کند، منطق ندارد
+- `profile` (خط 43): فقط template render می‌کند
+- `update_subscription` (خط 16): منطق expiry ناقص است
+**نیاز:** تکمیل منطق همه viewها
+
+### 19. Password Reset - Template ممکن است وجود نداشته باشد
+**فایل:** `accounts/views.py` خط 48-61
+**مشکل:** به template `accounts/password_reset_email.html` ارجاع می‌دهد که ممکن است وجود نداشته باشد
+**نیاز:** بررسی وجود template و ایجاد در صورت نیاز
+
+### 20. Admin Panel - تنظیم نشده
+**مشکل:** مدل‌ها در admin panel ثبت نشده‌اند
+**نیاز:** 
+- ثبت همه مدل‌ها در admin
+- Custom admin برای Video, User, Payment
+- فیلترها و جستجو
+
+---
+
+## 🔵 مشکلات امنیتی و تنظیمات
+
+### 21. Settings - مشکلات امنیتی
