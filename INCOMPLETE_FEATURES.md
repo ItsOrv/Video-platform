@@ -245,3 +245,21 @@ watch_position = models.PositiveIntegerField(default=0, help_text="Watch positio
 6. تکمیل سیستم پرداخت
 7. پیاده‌سازی آپلود ویدیو
 8. تکمیل Account Views
+9. تنظیم Admin Panel
+10. تکمیل Comment Replies در API
+
+### فاز 3 - متوسط (می‌تواند بعداً انجام شود):
+11. پیاده‌سازی Analytics
+12. پیاده‌سازی Moderation
+13. تکمیل Playlist Management
+14. پیاده‌سازی User Follow System
+15. تکمیل Video Management
+
+### فاز 4 - اختیاری (می‌تواند در آینده اضافه شود):
+16. Live Streaming واقعی
+17. DRM
+18. Celery Tasks
+19. Email SMTP
+20. Error Pages اختصاصی
+
+
