@@ -14,9 +14,14 @@ def profile_view(request):
 
 @login_required
 def update_subscription(request, subscription_type):
+    """Update user subscription"""
+    if subscription_type not in ['free', 'monthly', 'yearly']:
+        messages.error(request, 'Invalid subscription type.')
+        return redirect('accounts:profile')
+    
     profile = request.user.profile
     profile.subscription_type = subscription_type
-    # Set subscription_expiry logic here
+    
     profile.save()
     return redirect('profile')
 

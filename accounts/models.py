@@ -27,9 +27,56 @@ class UserProfile(models.Model):
     
     def is_subscription_active(self):
         """Check if subscription is currently active"""
+        if self.subscription_type == 'free':
+            return False
+        if self.subscription_expiry:
+            return self.subscription_expiry >= timezone.now().date()
+        return False
+
+
+@receiver(post_save, sender=settings.AUTH_USER_MODEL)
+def create_user_profile(sender, instance, created, **kwargs):
+    """Create UserProfile when a new user is created"""
+    if created:
+        UserProfile.objects.get_or_create(user=instance)
+
+
+@receiver(post_save, sender=settings.AUTH_USER_MODEL)
+def save_user_profile(sender, instance, **kwargs):
+    """Save UserProfile when user is saved"""
+    if hasattr(instance, 'profile'):
+        instance.profile.save()
 
 class CustomUser(AbstractUser):
     phone_number = models.CharField(max_length=15, blank=True, null=True)
 
     def __str__(self):
         return self.username
+    
+    def has_paid_for_video(self, video):
+        """Check if user has paid for a specific video"""
+        if not video.is_premium:
+            return True
+        
+        # Check if user has active subscription
+        if hasattr(self, 'profile'):
+            profile = self.profile
+            if profile.subscription_type in ['monthly', 'yearly']:
+                if profile.subscription_expiry and profile.subscription_expiry >= timezone.now().date():
+                    return True
+        
+        # Check if user has made a payment for this specific video
+        from payments.models import Payment, VideoPurchase
+        if hasattr(self, 'video_purchases'):
+            return VideoPurchase.objects.filter(user=self, video=video, payment__success=True).exists()
+        
+        return False
+    
+    def has_active_subscription(self):
+        """Check if user has an active subscription"""
+        if hasattr(self, 'profile'):
+            profile = self.profile
+            if profile.subscription_type in ['monthly', 'yearly']:
+                if profile.subscription_expiry and profile.subscription_expiry >= timezone.now().date():
+                    return True
+        return False
