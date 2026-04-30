@@ -100,6 +100,10 @@ def login_view(request):
                 next_url = request.GET.get('next', 'home')
                 return redirect(next_url)
             else:
+                messages.error(request, 'Invalid username or password.')
+        else:
+            messages.error(request, 'Please enter both username and password.')
+    
     return render(request, 'accounts/login.html')
 
 def logout_view(request):
@@ -107,9 +111,36 @@ def logout_view(request):
     logout(request)
     return redirect('accounts:login')
 
+@login_required
 def profile(request):
-    # User profile page
-    return render(request, 'accounts/profile.html')
+    """User profile page"""
+    user = request.user
+    profile = user.profile if hasattr(user, 'profile') else None
+    
+    if request.method == 'POST':
+        # Update profile
+        if profile:
+            profile.bio = request.POST.get('bio', profile.bio)
+            if request.FILES.get('avatar'):
+                profile.avatar = request.FILES.get('avatar')
+            profile.save()
+        
+        # Update user info
+        user.email = request.POST.get('email', user.email)
+        user.first_name = request.POST.get('first_name', user.first_name)
+        user.last_name = request.POST.get('last_name', user.last_name)
+        if hasattr(user, 'phone_number'):
+            user.phone_number = request.POST.get('phone_number', user.phone_number)
+        user.save()
+        
+        messages.success(request, 'Profile updated successfully!')
+        return redirect('accounts:profile')
+    
+    context = {
+        'user': user,
+        'profile': profile,
+    }
+    return render(request, 'accounts/profile.html', context)
 
 
 def password_reset(request):
