@@ -29,3 +29,8 @@ class VideoAnalyticsAdmin(admin.ModelAdmin):
 
 @admin.register(PlatformAnalytics)
 class PlatformAnalyticsAdmin(admin.ModelAdmin):
+    list_display = ('date', 'total_users', 'active_users', 'total_videos', 'total_views', 'revenue')
+    list_filter = ('date',)
+    readonly_fields = ('date',)
+    date_hierarchy = 'date'
+
