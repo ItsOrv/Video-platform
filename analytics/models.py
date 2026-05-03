@@ -58,3 +58,22 @@ class VideoAnalytics(models.Model):
 
     def __str__(self):
         return f"Analytics for {self.video.title}"
+
+
+class PlatformAnalytics(models.Model):
+    """Platform-wide analytics"""
+    date = models.DateField(unique=True, default=timezone.now)
+    total_users = models.PositiveIntegerField(default=0)
+    active_users = models.PositiveIntegerField(default=0)
+    total_videos = models.PositiveIntegerField(default=0)
+    total_views = models.PositiveIntegerField(default=0)
+    total_watch_time_minutes = models.PositiveIntegerField(default=0)
+    new_registrations = models.PositiveIntegerField(default=0)
+    revenue = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
+    
+    class Meta:
+        ordering = ['-date']
+
+    def __str__(self):
+        return f"Platform Analytics - {self.date}"
+
