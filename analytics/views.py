@@ -40,3 +40,51 @@ def user_analytics(request):
     }
     return render(request, 'analytics/user_analytics.html', context)
 
+
+@login_required
+def video_analytics_detail(request, video_id):
+    """Detailed analytics for a specific video"""
+    video = Video.objects.get(id=video_id, uploaded_by=request.user)
+    
+    # Get or create analytics
+    analytics, created = VideoAnalytics.objects.get_or_create(video=video)
+    
+    # Get recent views
+    recent_views = VideoView.objects.filter(video=video).order_by('-viewed_at')[:50]
+    
+    # Calculate completion rate
+    total_views = VideoView.objects.filter(video=video).count()
+    completed_views = VideoView.objects.filter(video=video, completed=True).count()
+    completion_rate = (completed_views / total_views * 100) if total_views > 0 else 0
+    
+    context = {
+        'video': video,
+        'analytics': analytics,
+        'recent_views': recent_views,
+        'completion_rate': completion_rate,
+    }
+    return render(request, 'analytics/video_analytics.html', context)
+
+
+@user_passes_test(lambda u: u.is_staff)
+def platform_analytics(request):
+    """Platform-wide analytics (staff only)"""
+    today = timezone.now().date()
+    
+    # Get or create today's analytics
+    platform_stats, created = PlatformAnalytics.objects.get_or_create(date=today)
+    
+    # Get recent platform stats
+    recent_stats = PlatformAnalytics.objects.order_by('-date')[:30]
+    
+    # Calculate growth metrics
+    yesterday = today - timedelta(days=1)
+    yesterday_stats = PlatformAnalytics.objects.filter(date=yesterday).first()
+    
+    context = {
+        'platform_stats': platform_stats,
+        'recent_stats': recent_stats,
+        'yesterday_stats': yesterday_stats,
+    }
+    return render(request, 'analytics/platform_analytics.html', context)
+
