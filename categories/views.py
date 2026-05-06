@@ -1,4 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
+from .models import Category
+from videos.models import Video
+
 
 def categories_list(request):
     # Default categories
