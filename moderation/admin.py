@@ -36,3 +36,4 @@ class BannedUserAdmin(admin.ModelAdmin):
     search_fields = ('user__username', 'reason')
     readonly_fields = ('banned_at',)
     date_hierarchy = 'banned_at'
+
