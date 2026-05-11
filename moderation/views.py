@@ -26,3 +26,68 @@ def report_content(request):
             )
             messages.success(request, 'Report submitted successfully. Thank you for helping keep our platform safe.')
             return redirect('home')
+        else:
+            messages.error(request, 'Please fill in all required fields.')
+    
+    return render(request, 'moderation/report.html')
+
+
+@user_passes_test(lambda u: u.is_staff)
+def moderation_dashboard(request):
+    """Moderation dashboard for staff"""
+    pending_reports = Report.objects.filter(status='pending').order_by('-created_at')[:50]
+    recent_actions = ContentModeration.objects.all().order_by('-created_at')[:20]
+    active_bans = BannedUser.objects.filter(is_permanent=True) | BannedUser.objects.filter(expires_at__gt=timezone.now())
+    
+    context = {
+        'pending_reports': pending_reports,
+        'recent_actions': recent_actions,
+        'active_bans': active_bans,
+    }
+    return render(request, 'moderation/dashboard.html', context)
+
+
+@user_passes_test(lambda u: u.is_staff)
+def review_report(request, report_id):
+    """Review and take action on a report"""
+    report = get_object_or_404(Report, id=report_id)
+    
+    if request.method == 'POST':
+        action = request.POST.get('action')
+        review_notes = request.POST.get('review_notes', '')
+        
+        if action == 'approve':
+            # Take action on reported content
+            if report.content_type == 'video':
+                video = Video.objects.get(id=report.content_id)
+                video.is_active = False
+                video.save()
+                
+                ContentModeration.objects.create(
+                    moderator=request.user,
+                    content_type='video',
+                    content_id=report.content_id,
+                    action='removed',
+                    reason=review_notes
+                )
+            elif report.content_type == 'comment':
+                comment = Comment.objects.get(id=report.content_id)
+                comment.delete()
+                
+                ContentModeration.objects.create(
+                    moderator=request.user,
+                    content_type='comment',
+                    content_id=report.content_id,
+                    action='removed',
+                    reason=review_notes
+                )
+            
+            report.status = 'resolved'
+            report.reviewed_by = request.user
+            report.review_notes = review_notes
+            report.reviewed_at = timezone.now()
+            report.save()
+            
+            messages.success(request, 'Report resolved and action taken.')
+        elif action == 'dismiss':
+            report.status = 'dismissed'
