@@ -91,3 +91,31 @@ def review_report(request, report_id):
             messages.success(request, 'Report resolved and action taken.')
         elif action == 'dismiss':
             report.status = 'dismissed'
+            report.reviewed_by = request.user
+            report.review_notes = review_notes
+            report.reviewed_at = timezone.now()
+            report.save()
+            
+            messages.success(request, 'Report dismissed.')
+        
+        return redirect('moderation:dashboard')
+    
+    # Get the reported content
+    content = None
+    if report.content_type == 'video':
+        try:
+            content = Video.objects.get(id=report.content_id)
+        except Video.DoesNotExist:
+            pass
+    elif report.content_type == 'comment':
+        try:
+            content = Comment.objects.get(id=report.content_id)
+        except Comment.DoesNotExist:
+            pass
+    
+    context = {
+        'report': report,
+        'content': content,
+    }
+    return render(request, 'moderation/review_report.html', context)
+
