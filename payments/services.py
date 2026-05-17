@@ -30,3 +30,15 @@ def process_payment(user, amount):
         success = False
     
     return transaction_id, success
+
+
+def verify_payment(transaction_id, authority=None):
+    """
+    Verify payment with payment gateway
+    """
+    # TODO: Implement actual verification
+    # Example for Zarinpal:
+    # result = zarinpal.payment_verification(amount, authority)
+    # return result['Status'] == 100
+    
+    return True
