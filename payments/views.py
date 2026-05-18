@@ -46,3 +46,68 @@ def process_video_payment(request, video_id):
             messages.error(request, 'Payment failed. Please try again.')
     
     context = {
+        'video': video,
+    }
+    return render(request, 'payments/video_payment.html', context)
+
+
+@login_required
+def subscribe(request, subscription_type):
+    """Subscribe to a plan"""
+    if subscription_type not in ['monthly', 'yearly']:
+        messages.error(request, 'Invalid subscription type.')
+        return redirect('home')
+    
+    prices = {
+        'monthly': 9.99,
+        'yearly': 99.99,
+    }
+    
+    if request.method == 'POST':
+        amount = prices[subscription_type]
+        transaction_id, success = process_payment(request.user, amount)
+        
+        if success:
+            # Create payment
+            payment = Payment.objects.create(
+                user=request.user,
+                amount=amount,
+                success=True,
+                status='completed',
+                transaction_id=transaction_id,
+                payment_method=request.POST.get('payment_method', 'online'),
+                description=f'{subscription_type.capitalize()} subscription'
+            )
+            
+            # Update user profile
+            profile = request.user.profile
+            profile.subscription_type = subscription_type
+            
+            # Calculate expiry date
+            if subscription_type == 'monthly':
+                profile.subscription_expiry = timezone.now().date() + timedelta(days=30)
+            else:  # yearly
+                profile.subscription_expiry = timezone.now().date() + timedelta(days=365)
+            
+            profile.save()
+            
+            # Create subscription record
+            Subscription.objects.create(
+                user=request.user,
+                subscription_type=subscription_type,
+                payment=payment,
+                end_date=profile.subscription_expiry,
+                is_active=True
+            )
+            
+            messages.success(request, f'Successfully subscribed to {subscription_type} plan!')
+            return redirect('accounts:profile')
+        else:
+            messages.error(request, 'Payment failed. Please try again.')
+    
+    context = {
+        'subscription_type': subscription_type,
+        'price': prices[subscription_type],
+    }
+    return render(request, 'payments/subscribe.html', context)
+
