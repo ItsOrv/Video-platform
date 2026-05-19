@@ -111,3 +111,13 @@ def subscribe(request, subscription_type):
     }
     return render(request, 'payments/subscribe.html', context)
 
+
+@login_required
+def payment_history(request):
+    """View payment history"""
+    payments = Payment.objects.filter(user=request.user).order_by('-timestamp')
+    
+    context = {
+        'payments': payments,
+    }
+    return render(request, 'payments/history.html', context)
