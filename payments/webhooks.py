@@ -55,3 +55,35 @@ def payment_webhook(request):
                 # Create subscription record
                 Subscription.objects.get_or_create(
                     user=payment.user,
+                    subscription_type=subscription_type,
+                    payment=payment,
+                    defaults={
+                        'end_date': profile.subscription_expiry,
+                        'is_active': True
+                    }
+                )
+            
+            # Handle video purchase payments
+            elif 'video' in payload.get('description', '').lower():
+                video_id = payload.get('video_id')
+                if video_id:
+                    from videos.models import Video
+                    try:
+                        video = Video.objects.get(id=video_id)
+                        VideoPurchase.objects.get_or_create(
+                            user=payment.user,
+                            video=video,
+                            payment=payment
+                        )
+                    except Video.DoesNotExist:
+                        pass
+        
+        elif status == 'failed':
+            payment.success = False
+            payment.status = 'failed'
+            payment.save()
+        
+        return JsonResponse({'status': 'success'})
+    
+    except Exception as e:
+        return JsonResponse({'error': str(e)}, status=500)
