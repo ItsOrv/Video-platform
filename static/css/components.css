@@ -225,3 +225,51 @@
     background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
     color: var(--color-text-primary);
     animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.badge-trending {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: var(--color-text-primary);
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(245, 87, 108, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(245, 87, 108, 0.8);
+    }
+}
+
+/* Responsive Images */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+img[loading="lazy"] {
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+img[loading="lazy"].loaded {
+    opacity: 1;
+}
+
+/* Performance optimizations */
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
