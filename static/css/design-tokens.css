@@ -79,3 +79,17 @@
 
 /* Dark mode (already dark, but for consistency) */
 @media (prefers-color-scheme: dark) {
+    :root {
+        --color-background: #0a0a0f;
+    }
+}
+
+/* Light mode support (optional) */
+[data-theme="light"] {
+    --color-background: #ffffff;
+    --color-surface: rgba(0, 0, 0, 0.05);
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: rgba(0, 0, 0, 0.7);
+    --color-text-tertiary: rgba(0, 0, 0, 0.5);
+}
+
