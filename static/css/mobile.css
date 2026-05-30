@@ -49,3 +49,68 @@
 /* Mobile-specific adjustments */
 @media (max-width: 768px) {
     /* Add padding bottom to body to account for bottom nav */
+    body {
+        padding-bottom: 70px;
+    }
+
+    /* Show bottom nav on mobile */
+    .mobile-bottom-nav {
+        display: flex;
+    }
+
+    /* Hide desktop nav on mobile */
+    nav.fixed.w-full {
+        display: none;
+    }
+
+    /* Better touch targets */
+    a, button {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    /* Improved video cards for mobile */
+    .video-card {
+        margin-bottom: 1rem;
+    }
+
+    /* Mobile-optimized spacing */
+    section {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    /* Mobile grid adjustments */
+    .grid {
+        gap: 1rem;
+    }
+
+    /* Mobile typography */
+    h1 {
+        font-size: 2rem !important;
+    }
+
+    h2 {
+        font-size: 1.75rem !important;
+    }
+
+    h3 {
+        font-size: 1.5rem !important;
+    }
+
+    /* Mobile modals */
+    .modal {
+        margin: 1rem;
+        max-height: calc(100vh - 2rem);
+    }
+
+    /* Swipe gestures */
+    .swipeable {
+        touch-action: pan-y;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* Tablet optimizations */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
