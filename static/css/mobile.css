@@ -114,3 +114,68 @@
 /* Tablet optimizations */
 @media (min-width: 769px) and (max-width: 1024px) {
     .container {
+        max-width: 100%;
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    .grid-cols-4 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Landscape mobile */
+@media (max-width: 896px) and (orientation: landscape) {
+    .mobile-bottom-nav {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+    }
+
+    .mobile-nav-item {
+        padding: 0.5rem 0.25rem;
+        min-height: 50px;
+    }
+}
+
+/* Safe area insets for notched devices */
+@supports (padding: max(0px)) {
+    body {
+        padding-left: max(0px, env(safe-area-inset-left));
+        padding-right: max(0px, env(safe-area-inset-right));
+    }
+
+    .mobile-bottom-nav {
+        padding-left: max(0px, env(safe-area-inset-left));
+        padding-right: max(0px, env(safe-area-inset-right));
+    }
+}
+
+/* Touch-friendly interactions */
+.touch-manipulation {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .video-card:active {
+        transform: translateY(-4px) scale(1.01);
+    }
+
+    .btn:active {
+        transform: scale(0.98);
+    }
+}
+
+/* Pull to refresh indicator */
+.pull-to-refresh {
+    position: fixed;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1rem;
+    background: rgba(102, 126, 234, 0.9);
+    color: white;
+    border-radius: 0 0 1rem 1rem;
+    transition: top 0.3s ease;
+    z-index: 1001;
+}
