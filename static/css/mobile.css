@@ -179,3 +179,8 @@
     transition: top 0.3s ease;
     z-index: 1001;
 }
+
+.pull-to-refresh.active {
+    top: 0;
+}
+
