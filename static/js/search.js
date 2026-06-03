@@ -58,3 +58,67 @@ class AdvancedSearch {
             this.loadSuggestions(query);
         }, 300);
     }
+
+    async loadSuggestions(query) {
+        try {
+            const response = await fetch(`/api/videos/search/?q=${encodeURIComponent(query)}&limit=5`);
+            const videos = await response.json();
+            
+            if (videos.length > 0) {
+                this.suggestionsContainer.innerHTML = videos.map(video => `
+                    <a href="/videos/${video.id}/" class="block p-3 hover:bg-white/5 border-b border-white/5 last:border-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-16 h-10 bg-gray-800 rounded flex-shrink-0"></div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-semibold truncate">${video.title}</p>
+                                <p class="text-xs text-gray-400">${video.views_count} views</p>
+                            </div>
+                        </div>
+                    </a>
+                `).join('');
+                this.suggestionsContainer.classList.add('active');
+            } else {
+                this.suggestionsContainer.classList.remove('active');
+            }
+        } catch (error) {
+            console.error('Error loading suggestions:', error);
+        }
+    }
+
+    async performSearch() {
+        const query = this.searchInput.value.trim();
+        const category = document.getElementById('categoryFilter').value;
+        const duration = document.getElementById('durationFilter').value;
+        const date = document.getElementById('dateFilter').value;
+        const premium = document.getElementById('premiumFilter').checked;
+        const free = document.getElementById('freeFilter').checked;
+        const sort = document.getElementById('sortFilter').value;
+
+        // Build query params
+        const params = new URLSearchParams();
+        if (query) params.append('q', query);
+        if (category) params.append('category', category);
+        if (duration) params.append('duration', duration);
+        if (date) params.append('date', date);
+        if (premium) params.append('premium', 'true');
+        if (free) params.append('free', 'true');
+        params.append('sort', sort);
+
+        // Update URL
+        window.history.pushState({}, '', `/search/?${params.toString()}`);
+
+        // Show loading
+        this.loadingState.classList.remove('hidden');
+        this.resultsGrid.innerHTML = '';
+        this.noResults.classList.add('hidden');
+        this.suggestionsContainer.classList.remove('active');
+
+        try {
+            const response = await fetch(`/api/videos/search/?${params.toString()}`);
+            const videos = await response.json();
+
+            this.loadingState.classList.add('hidden');
+
+            if (videos.length === 0) {
+                this.noResults.classList.remove('hidden');
+                this.resultsCount.textContent = 'No results found';
