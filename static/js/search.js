@@ -122,3 +122,56 @@ class AdvancedSearch {
             if (videos.length === 0) {
                 this.noResults.classList.remove('hidden');
                 this.resultsCount.textContent = 'No results found';
+            } else {
+                this.displayResults(videos);
+                this.resultsCount.textContent = `${videos.length} video${videos.length !== 1 ? 's' : ''} found`;
+            }
+        } catch (error) {
+            console.error('Error performing search:', error);
+            this.loadingState.classList.add('hidden');
+            this.noResults.classList.remove('hidden');
+        }
+    }
+
+    displayResults(videos) {
+        this.resultsGrid.innerHTML = videos.map(video => `
+            <a href="/videos/${video.id}/" class="video-card glass-effect rounded-2xl overflow-hidden block">
+                <div class="relative aspect-video">
+                    ${video.thumbnail ? 
+                        `<img src="${video.thumbnail}" alt="${video.title}" class="w-full h-full object-cover" loading="lazy">` :
+                        `<div class="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                            <i class="fas fa-video text-5xl text-gray-600"></i>
+                        </div>`
+                    }
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 p-4 flex flex-col justify-end">
+                        <h3 class="font-bold mb-1 line-clamp-2">${video.title}</h3>
+                        <div class="flex items-center justify-between text-xs text-gray-400">
+                            <span>${video.views_count} views</span>
+                            <span>${new Date(video.uploaded_at).toLocaleDateString()}</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+        `).join('');
+    }
+
+    clearFilters() {
+        document.getElementById('categoryFilter').value = '';
+        document.getElementById('durationFilter').value = '';
+        document.getElementById('dateFilter').value = '';
+        document.getElementById('premiumFilter').checked = false;
+        document.getElementById('freeFilter').checked = false;
+        document.getElementById('sortFilter').value = 'relevance';
+        this.performSearch();
+    }
+}
+
+// Initialize search when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+        new AdvancedSearch();
+    });
+} else {
+    new AdvancedSearch();
+}
+
