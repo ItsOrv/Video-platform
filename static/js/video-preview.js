@@ -51,3 +51,68 @@ class VideoPreview {
 
         card.addEventListener('mouseenter', (e) => {
             this.showPreview(card, e);
+        });
+
+        card.addEventListener('mouseleave', () => {
+            this.hidePreview();
+        });
+
+        card.addEventListener('mousemove', (e) => {
+            this.updatePreviewPosition(e);
+        });
+    }
+
+    showPreview(card, event) {
+        clearTimeout(this.previewTimeout);
+        
+        this.previewTimeout = setTimeout(() => {
+            const videoSrc = card.dataset.videoSrc;
+            const videoId = card.dataset.videoId;
+            const title = card.querySelector('h3')?.textContent || '';
+            const description = card.querySelector('p')?.textContent || '';
+            const thumbnail = card.querySelector('img')?.src || '';
+            
+            if (!videoSrc && !videoId) return;
+
+            // Update preview content
+            const video = this.previewContainer.querySelector('video');
+            const titleEl = this.previewContainer.querySelector('h4');
+            const descEl = this.previewContainer.querySelector('.description');
+            const viewsEl = this.previewContainer.querySelector('.views-count');
+            const durationEl = this.previewContainer.querySelector('.duration');
+            const uploaderEl = this.previewContainer.querySelector('.uploader');
+            const dateEl = this.previewContainer.querySelector('.date');
+
+            if (videoSrc) {
+                video.src = videoSrc;
+                video.currentTime = 5; // Start at 5 seconds
+                video.play().catch(() => {}); // Muted autoplay
+            } else {
+                video.poster = thumbnail;
+            }
+
+            titleEl.textContent = title;
+            descEl.textContent = description;
+            
+            // Get additional data if available
+            const views = card.dataset.views || '0';
+            const duration = card.dataset.duration || '';
+            const uploader = card.dataset.uploader || '';
+            const date = card.dataset.date || '';
+
+            viewsEl.textContent = `${views} views`;
+            if (duration) {
+                durationEl.textContent = this.formatDuration(duration);
+            }
+            uploaderEl.textContent = uploader;
+            dateEl.textContent = date;
+
+            // Show preview
+            this.previewContainer.classList.remove('opacity-0');
+            this.previewContainer.classList.add('opacity-100');
+            this.updatePreviewPosition(event);
+        }, 500); // Delay before showing preview
+    }
+
+    hidePreview() {
+        clearTimeout(this.previewTimeout);
