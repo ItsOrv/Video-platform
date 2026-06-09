@@ -116,3 +116,53 @@ class VideoPreview {
 
     hidePreview() {
         clearTimeout(this.previewTimeout);
+        
+        const video = this.previewContainer.querySelector('video');
+        if (video) {
+            video.pause();
+            video.currentTime = 0;
+        }
+
+        this.previewContainer.classList.remove('opacity-100');
+        this.previewContainer.classList.add('opacity-0');
+    }
+
+    updatePreviewPosition(event) {
+        if (!this.previewContainer.classList.contains('opacity-100')) return;
+
+        const rect = this.previewContainer.getBoundingClientRect();
+        const windowWidth = window.innerWidth;
+        const windowHeight = window.innerHeight;
+        
+        let left = event.clientX + 20;
+        let top = event.clientY + 20;
+
+        // Adjust if preview goes off screen
+        if (left + rect.width > windowWidth) {
+            left = event.clientX - rect.width - 20;
+        }
+        if (top + rect.height > windowHeight) {
+            top = event.clientY - rect.height - 20;
+        }
+
+        this.previewContainer.style.left = `${left}px`;
+        this.previewContainer.style.top = `${top}px`;
+    }
+
+    formatDuration(seconds) {
+        if (!seconds) return '';
+        const mins = Math.floor(seconds / 60);
+        const secs = seconds % 60;
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+}
+
+// Initialize when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+        new VideoPreview();
+    });
+} else {
+    new VideoPreview();
+}
+
