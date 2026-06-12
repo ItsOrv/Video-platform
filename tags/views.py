@@ -18,3 +18,15 @@ def tags_list(request):
 
 def tag_detail(request, slug):
     """Show videos for a specific tag"""
+    tag = get_object_or_404(Tag, slug=slug)
+    videos = Video.objects.filter(
+        tags=tag,
+        is_active=True
+    ).order_by('-uploaded_at')
+    
+    context = {
+        'tag': tag,
+        'videos': videos,
+    }
+    return render(request, 'tags/detail.html', context)
+
