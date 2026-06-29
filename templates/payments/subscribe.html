@@ -31,3 +31,20 @@
             
             <form method="post" class="space-y-4">
                 {% csrf_token %}
+                <div>
+                    <label class="block text-sm font-medium mb-2">Payment Method</label>
+                    <select name="payment_method" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:outline-none focus:border-purple-500">
+                        <option value="online">Online Payment</option>
+                        <option value="card">Credit Card</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="w-full py-3 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 font-medium transition-all">
+                    <i class="fas fa-credit-card mr-2"></i>Subscribe Now
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+
