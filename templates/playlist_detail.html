@@ -56,3 +56,64 @@
                     <span class="text-gray-400">Created {{ playlist.created_at|date:"M d, Y" }}</span>
                     <button id="editPlaylistBtn" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10">
                         <i class="fas fa-edit mr-2"></i>Edit
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {% for playlist_video in playlist_videos %}
+                <a href="/videos/{{ playlist_video.video.id }}/" class="video-card glass-effect rounded-2xl overflow-hidden block">
+                    <div class="relative aspect-video">
+                        {% if playlist_video.video.thumbnail %}
+                        <img src="{{ playlist_video.video.thumbnail.url }}" alt="{{ playlist_video.video.title }}" class="w-full h-full object-cover" loading="lazy">
+                        {% else %}
+                        <div class="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                            <i class="fas fa-video text-5xl text-gray-600"></i>
+                        </div>
+                        {% endif %}
+                        <div class="absolute top-3 right-3">
+                            <button class="remove-from-playlist-btn w-8 h-8 rounded-full bg-black/50 hover:bg-red-500 flex items-center justify-center" data-video-id="{{ playlist_video.video.id }}">
+                                <i class="fas fa-times text-white"></i>
+                            </button>
+                        </div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-3 sm:p-4 flex flex-col justify-end z-10">
+                            <h3 class="text-sm sm:text-base font-bold mb-1 line-clamp-2 leading-tight">{{ playlist_video.video.title }}</h3>
+                            <p class="text-xs text-gray-400 mt-auto whitespace-nowrap">{{ playlist_video.video.views_count }} views</p>
+                        </div>
+                    </div>
+                </a>
+                {% empty %}
+                <div class="col-span-full text-center py-20">
+                    <p class="text-gray-400 mb-4">This playlist is empty</p>
+                    <a href="/browse" class="px-6 py-3 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-semibold">
+                        Browse Videos
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.querySelectorAll('.remove-from-playlist-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const videoId = btn.dataset.videoId;
+                
+                fetch('/api/playlists/{{ playlist.id }}/remove-video/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    },
+                    body: JSON.stringify({ video_id: videoId })
+                })
+                .then(() => {
+                    btn.closest('.video-card').remove();
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
