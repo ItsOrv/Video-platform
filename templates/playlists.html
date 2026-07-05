@@ -67,3 +67,68 @@
                             <h3 class="text-base sm:text-lg font-bold mb-1 leading-tight line-clamp-1">{{ playlist.name }}</h3>
                             <p class="text-xs sm:text-sm text-gray-400 mt-auto">{{ playlist.videos.count }} videos</p>
                         </div>
+                    </div>
+                </a>
+                {% empty %}
+                <div class="col-span-full text-center py-20">
+                    <i class="fas fa-list text-5xl text-gray-600 mb-4"></i>
+                    <p class="text-gray-400 mb-4">No playlists yet</p>
+                    <button id="createFirstPlaylistBtn" class="px-6 py-3 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-semibold">
+                        Create Your First Playlist
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Playlist Modal -->
+    <div id="createPlaylistModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div class="glass-effect rounded-2xl p-8 max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold mb-6">Create New Playlist</h3>
+            <form id="createPlaylistForm">
+                {% csrf_token %}
+                <div class="mb-4">
+                    <label class="block text-sm font-semibold mb-2">Playlist Name</label>
+                    <input type="text" name="name" required class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-indigo-500">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-semibold mb-2">Description</label>
+                    <textarea name="description" rows="3" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+                </div>
+                <div class="mb-6">
+                    <label class="flex items-center">
+                        <input type="checkbox" name="is_public" checked class="mr-2">
+                        <span>Make playlist public</span>
+                    </label>
+                </div>
+                <div class="flex items-center justify-end space-x-3">
+                    <button type="button" id="cancelCreatePlaylist" class="px-6 py-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10">Cancel</button>
+                    <button type="submit" class="px-6 py-3 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-semibold">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const createBtn = document.getElementById('createPlaylistBtn') || document.getElementById('createFirstPlaylistBtn');
+        const modal = document.getElementById('createPlaylistModal');
+        const form = document.getElementById('createPlaylistForm');
+        const cancelBtn = document.getElementById('cancelCreatePlaylist');
+
+        if (createBtn) {
+            createBtn.addEventListener('click', () => {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+        }
+
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+        }
+
+        if (form) {
+            form.addEventListener('submit', (e) => {
