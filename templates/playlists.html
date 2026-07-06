@@ -132,3 +132,25 @@
 
         if (form) {
             form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(form);
+                
+                fetch('/api/playlists/create/', {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': formData.get('csrfmiddlewaretoken')
+                    },
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.id) {
+                        window.location.href = '/playlists/' + data.id + '/';
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
+
