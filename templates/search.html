@@ -35,3 +35,68 @@
 
         .filter-btn.active {
             background: var(--primary-gradient);
+            border-color: transparent;
+        }
+
+        .search-suggestions {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .search-suggestions.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <nav class="fixed w-full z-50 glass-effect p-4">
+        <div class="container mx-auto flex items-center justify-between">
+            <a href="/" class="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
+                Orv Hub
+            </a>
+            <a href="/browse" class="px-5 py-2 rounded-full bg-white/5 hover:bg-white/10">Browse</a>
+        </div>
+    </nav>
+
+    <section class="pt-24 pb-16 px-4">
+        <div class="container mx-auto max-w-7xl">
+            <div class="mb-8">
+                <div class="relative">
+                    <input type="text" id="searchInput" 
+                           class="w-full px-6 py-4 pl-14 rounded-2xl bg-white/5 border border-white/10 text-white text-lg focus:outline-none focus:border-indigo-500"
+                           placeholder="Search for videos, categories, tags..."
+                           autocomplete="off">
+                    <i class="fas fa-search absolute left-5 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <div id="searchSuggestions" class="search-suggestions"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <!-- Filters Sidebar -->
+                <div class="lg:col-span-1">
+                    <div class="glass-effect rounded-2xl p-6 sticky top-24">
+                        <h3 class="text-lg font-bold mb-4">Filters</h3>
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold mb-2">Category</label>
+                            <select id="categoryFilter" class="w-full px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none">
+                                <option value="">All Categories</option>
+                                <!-- Categories will be loaded dynamically -->
+                            </select>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold mb-2">Duration</label>
+                            <select id="durationFilter" class="w-full px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none">
+                                <option value="">Any Duration</option>
