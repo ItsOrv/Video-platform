@@ -100,3 +100,68 @@
                             <label class="block text-sm font-semibold mb-2">Duration</label>
                             <select id="durationFilter" class="w-full px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none">
                                 <option value="">Any Duration</option>
+                                <option value="short">Short (< 5 min)</option>
+                                <option value="medium">Medium (5-20 min)</option>
+                                <option value="long">Long (> 20 min)</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold mb-2">Upload Date</label>
+                            <select id="dateFilter" class="w-full px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none">
+                                <option value="">Any Time</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="year">This Year</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold mb-2">Type</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="premiumFilter" class="mr-2">
+                                    <span>Premium Only</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" id="freeFilter" class="mr-2">
+                                    <span>Free Only</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label class="block text-sm font-semibold mb-2">Sort By</label>
+                            <select id="sortFilter" class="w-full px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none">
+                                <option value="relevance">Relevance</option>
+                                <option value="date">Newest</option>
+                                <option value="views">Most Viewed</option>
+                                <option value="rating">Highest Rated</option>
+                            </select>
+                        </div>
+
+                        <button id="clearFilters" class="w-full px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10">
+                            Clear Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results -->
+                <div class="lg:col-span-3">
+                    <div id="resultsHeader" class="mb-6">
+                        <h2 class="text-2xl font-bold mb-2">Search Results</h2>
+                        <p id="resultsCount" class="text-gray-400"></p>
+                    </div>
+
+                    <div id="loadingState" class="hidden text-center py-20">
+                        <div class="spinner border-4 border-white/10 border-t-indigo-500 rounded-full w-12 h-12 mx-auto mb-4 animate-spin"></div>
+                        <p class="text-gray-400">Searching...</p>
+                    </div>
+
+                    <div id="resultsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Results will be loaded here -->
+                    </div>
+
+                    <div id="noResults" class="hidden text-center py-20">
+                        <i class="fas fa-search text-5xl text-gray-600 mb-4"></i>
