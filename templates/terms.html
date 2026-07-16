@@ -19,3 +19,68 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0a0f;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-effect {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+    </style>
+</head>
+<body>
+    <nav class="fixed w-full z-50 glass-effect">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex items-center justify-between">
+                <a href="/" class="flex items-center space-x-2 group">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center transform group-hover:rotate-12 transition-transform">
+                        <i class="fas fa-play text-white text-lg"></i>
+                    </div>
+                    <span class="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
+                        Orv Hub
+                    </span>
+                </a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="/browse" class="text-gray-300 hover:text-white font-medium">Browse</a>
+                    <a href="/categories" class="text-gray-300 hover:text-white font-medium">Categories</a>
+                    <a href="/live" class="text-gray-300 hover:text-white font-medium">Live</a>
+                    <a href="/trending" class="text-gray-300 hover:text-white font-medium">Trending</a>
+                </div>
+                <a href="/sign-in" class="px-5 py-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all font-medium">
+                    Sign In
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 min-h-screen">
+        <div class="container mx-auto max-w-4xl">
+            <div class="glass-effect rounded-3xl p-8 lg:p-12">
+                <h1 class="text-4xl lg:text-5xl font-black mb-6 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
+                    Terms of Service
+                </h1>
+                
+                <div class="space-y-6 text-gray-300 leading-relaxed">
+                    <p class="text-sm text-gray-400 mb-6">Last updated: January 2025</p>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-white mb-4">1. Acceptance of Terms</h2>
+                        <p>
+                            By accessing and using Orv Hub, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to these terms, please do not use our service.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-white mb-4">2. Use License</h2>
+                        <p>
+                            Permission is granted to temporarily access the materials on Orv Hub for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title.
+                        </p>
