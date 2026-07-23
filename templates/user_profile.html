@@ -189,3 +189,68 @@
                                 {% if video.thumbnail %}
                                 <img src="{{ video.thumbnail.url }}" alt="{{ video.title }}" class="w-full h-full object-cover" loading="lazy">
                                 {% else %}
+                                <div class="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                                    <i class="fas fa-video text-5xl text-gray-600"></i>
+                                </div>
+                                {% endif %}
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-3 sm:p-4 flex flex-col justify-end z-10">
+                                    <h3 class="text-base sm:text-lg font-bold mb-1.5 sm:mb-2 line-clamp-2 leading-tight">{{ video.title }}</h3>
+                                    <div class="flex items-center justify-between gap-2 mt-auto">
+                                        <span class="text-xs text-gray-400 whitespace-nowrap">{{ video.views_count }} views</span>
+                                        <span class="text-xs text-gray-400 whitespace-nowrap">{{ video.uploaded_at|date:"M d, Y" }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                        {% empty %}
+                        <div class="col-span-full text-center py-20">
+                            <i class="fas fa-video text-5xl text-gray-600 mb-4"></i>
+                            <p class="text-gray-400">No videos uploaded yet</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Playlists Tab -->
+                <div id="playlistsTab" class="tab-content hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {% for playlist in playlists %}
+                        <a href="/playlists/{{ playlist.id }}/" class="glass-effect rounded-2xl overflow-hidden group block">
+                            <div class="relative aspect-video overflow-hidden">
+                                {% if playlist.videos.first.thumbnail %}
+                                <img src="{{ playlist.videos.first.thumbnail.url }}" alt="{{ playlist.name }}" class="w-full h-full object-cover" loading="lazy">
+                                {% else %}
+                                <div class="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                                    <i class="fas fa-list text-5xl text-gray-600"></i>
+                                </div>
+                                {% endif %}
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-3 sm:p-4 flex flex-col justify-end z-10">
+                                    <h3 class="text-base sm:text-lg font-bold mb-1 leading-tight line-clamp-1">{{ playlist.name }}</h3>
+                                    <p class="text-xs sm:text-sm text-gray-400 mt-auto">{{ playlist.videos.count }} videos</p>
+                                </div>
+                            </div>
+                        </a>
+                        {% empty %}
+                        <div class="col-span-full text-center py-20">
+                            <i class="fas fa-list text-5xl text-gray-600 mb-4"></i>
+                            <p class="text-gray-400 mb-4">No playlists yet</p>
+                            <a href="/playlists/create" class="px-6 py-3 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-semibold">
+                                Create Playlist
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Favorites Tab -->
+                <div id="favoritesTab" class="tab-content hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        {% for favorite in favorites %}
+                        <a href="/videos/{{ favorite.video.id }}/" class="video-card glass-effect rounded-2xl overflow-hidden group block">
+                            <div class="relative aspect-video overflow-hidden">
+                                {% if favorite.video.thumbnail %}
+                                <img src="{{ favorite.video.thumbnail.url }}" alt="{{ favorite.video.title }}" class="w-full h-full object-cover" loading="lazy">
+                                {% else %}
+                                <div class="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                                    <i class="fas fa-video text-5xl text-gray-600"></i>
+                                </div>
