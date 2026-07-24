@@ -254,3 +254,68 @@
                                 <div class="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
                                     <i class="fas fa-video text-5xl text-gray-600"></i>
                                 </div>
+                                {% endif %}
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-3 sm:p-4 flex flex-col justify-end z-10">
+                                    <h3 class="text-base sm:text-lg font-bold mb-1.5 sm:mb-2 line-clamp-2 leading-tight">{{ favorite.video.title }}</h3>
+                                    <div class="flex items-center justify-between gap-2 mt-auto">
+                                        <span class="text-xs text-gray-400 whitespace-nowrap">{{ favorite.video.views_count }} views</span>
+                                        <span class="text-xs text-gray-400 whitespace-nowrap">{{ favorite.video.uploaded_at|date:"M d, Y" }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                        {% empty %}
+                        <div class="col-span-full text-center py-20">
+                            <i class="fas fa-bookmark text-5xl text-gray-600 mb-4"></i>
+                            <p class="text-gray-400">No favorite videos yet</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- History Tab -->
+                <div id="historyTab" class="tab-content hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        {% for history in watch_history %}
+                        <a href="/videos/{{ history.video.id }}/" class="video-card glass-effect rounded-2xl overflow-hidden group block">
+                            <div class="relative aspect-video overflow-hidden">
+                                {% if history.video.thumbnail %}
+                                <img src="{{ history.video.thumbnail.url }}" alt="{{ history.video.title }}" class="w-full h-full object-cover" loading="lazy">
+                                {% else %}
+                                <div class="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                                    <i class="fas fa-video text-5xl text-gray-600"></i>
+                                </div>
+                                {% endif %}
+                                <div class="absolute bottom-0 left-0 right-0 h-1 bg-gray-700">
+                                    <div class="h-full bg-indigo-500" style="width: {% widthratio history.watch_position history.video.duration 100 %}%"></div>
+                                </div>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-3 sm:p-4 flex flex-col justify-end z-10">
+                                    <h3 class="text-base sm:text-lg font-bold mb-1.5 sm:mb-2 line-clamp-2 leading-tight">{{ history.video.title }}</h3>
+                                    <div class="flex items-center justify-between gap-2 mt-auto">
+                                        <span class="text-xs text-gray-400 whitespace-nowrap">{{ history.watched_at|timesince }} ago</span>
+                                        {% if history.completed %}
+                                        <span class="text-xs text-green-400 whitespace-nowrap"><i class="fas fa-check-circle"></i> Completed</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                        {% empty %}
+                        <div class="col-span-full text-center py-20">
+                            <i class="fas fa-history text-5xl text-gray-600 mb-4"></i>
+                            <p class="text-gray-400">No watch history yet</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Tab switching
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const tabName = button.dataset.tab;
+                
+                // Update buttons
