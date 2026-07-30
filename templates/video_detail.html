@@ -176,3 +176,68 @@
                     <!-- Video Info -->
                     <div class="mt-6 glass-effect rounded-2xl p-6">
                         <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <h1 class="text-2xl lg:text-3xl font-bold mb-2">{{ video.title }}</h1>
+                                <div class="flex items-center space-x-4 text-sm text-gray-400">
+                                    <span><i class="fas fa-eye mr-1"></i>{{ video.views_count }} views</span>
+                                    <span><i class="far fa-calendar mr-1"></i>{{ video.uploaded_at|date:"M d, Y" }}</span>
+                                    {% if video.category %}
+                                    <a href="/categories/{{ video.category.slug }}" class="hover:text-white transition-colors">
+                                        <i class="fas fa-tag mr-1"></i>{{ video.category.name }}
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="flex flex-wrap items-center gap-3 mb-6">
+                            <button id="likeBtn" class="action-btn px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center space-x-2">
+                                <i class="far fa-thumbs-up"></i>
+                                <span id="likeCount">{{ video.get_likes_count }}</span>
+                            </button>
+                            <button id="dislikeBtn" class="action-btn px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center space-x-2">
+                                <i class="far fa-thumbs-down"></i>
+                                <span id="dislikeCount">{{ video.get_dislikes_count }}</span>
+                            </button>
+                            <button id="favoriteBtn" class="action-btn px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10">
+                                <i class="far fa-bookmark"></i>
+                            </button>
+                            <button id="shareBtn" class="action-btn px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                            <button id="playlistBtn" class="action-btn px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10">
+                                <i class="fas fa-list"></i> Add to Playlist
+                            </button>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-lg font-semibold">Description</h3>
+                                <button id="toggleDescription" class="text-sm text-gray-400 hover:text-white">
+                                    Show more
+                                </button>
+                            </div>
+                            <p id="description" class="text-gray-300 leading-relaxed line-clamp-3">
+                                {{ video.description }}
+                            </p>
+                        </div>
+
+                        <!-- Tags -->
+                        {% if video.tags.all %}
+                        <div class="flex flex-wrap gap-2">
+                            {% for tag in video.tags.all %}
+                            <a href="/search?q={{ tag.name }}" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-sm">
+                                #{{ tag.name }}
+                            </a>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Comments Section -->
+                    <div class="mt-6 glass-effect rounded-2xl p-6">
+                        <h3 class="text-xl font-bold mb-6">
+                            Comments <span id="commentsCount">({{ video.get_comments_count }})</span>
+                        </h3>
