@@ -241,3 +241,68 @@
                         <h3 class="text-xl font-bold mb-6">
                             Comments <span id="commentsCount">({{ video.get_comments_count }})</span>
                         </h3>
+
+                        {% if user.is_authenticated %}
+                        <!-- Add Comment Form -->
+                        <form id="commentForm" class="mb-6">
+                            {% csrf_token %}
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+                                    <span class="text-white font-bold">{{ user.username|first|upper }}</span>
+                                </div>
+                                <div class="flex-1">
+                                    <textarea id="commentInput" rows="3" class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 resize-none" placeholder="Add a comment..."></textarea>
+                                    <div class="flex items-center justify-end mt-2">
+                                        <button type="submit" class="btn-primary px-6 py-2 rounded-full text-white font-semibold">
+                                            Comment
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                        {% else %}
+                        <div class="mb-6 p-4 rounded-xl bg-white/5 border border-white/10 text-center">
+                            <p class="text-gray-400 mb-3">Please <a href="/sign-in" class="text-indigo-400 hover:text-indigo-300">sign in</a> to comment</p>
+                        </div>
+                        {% endif %}
+
+                        <!-- Comments List -->
+                        <div id="commentsList" class="space-y-4">
+                            {% for comment in comments %}
+                            <div class="comment-item p-4 rounded-xl bg-white/5 border border-white/10" data-comment-id="{{ comment.id }}">
+                                <div class="flex items-start space-x-4">
+                                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center flex-shrink-0">
+                                        <span class="text-white font-bold">{{ comment.user.username|first|upper }}</span>
+                                    </div>
+                                    <div class="flex-1">
+                                        <div class="flex items-center space-x-2 mb-2">
+                                            <span class="font-semibold">{{ comment.user.username }}</span>
+                                            <span class="text-xs text-gray-400">{{ comment.created_at|timesince }} ago</span>
+                                            {% if comment.is_edited %}
+                                            <span class="text-xs text-gray-500">(edited)</span>
+                                            {% endif %}
+                                        </div>
+                                        <p class="text-gray-300 mb-3">{{ comment.content }}</p>
+                                        <div class="flex items-center space-x-4">
+                                            <button class="comment-like-btn text-sm text-gray-400 hover:text-white flex items-center space-x-1" data-comment-id="{{ comment.id }}">
+                                                <i class="far fa-thumbs-up"></i>
+                                                <span class="comment-like-count">{{ comment.get_likes_count }}</span>
+                                            </button>
+                                            {% if user.is_authenticated %}
+                                            <button class="reply-btn text-sm text-gray-400 hover:text-white" data-comment-id="{{ comment.id }}">
+                                                Reply
+                                            </button>
+                                            {% endif %}
+                                        </div>
+                                        <!-- Replies -->
+                                        {% if comment.replies.all %}
+                                        <div class="mt-4 ml-8 space-y-3 border-l-2 border-white/10 pl-4">
+                                            {% for reply in comment.replies.all %}
+                                            <div class="comment-item p-3 rounded-lg bg-white/5">
+                                                <div class="flex items-start space-x-3">
+                                                    <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center flex-shrink-0">
+                                                        <span class="text-white text-xs font-bold">{{ reply.user.username|first|upper }}</span>
+                                                    </div>
+                                                    <div class="flex-1">
+                                                        <div class="flex items-center space-x-2 mb-1">
+                                                            <span class="text-sm font-semibold">{{ reply.user.username }}</span>
