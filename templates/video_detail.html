@@ -306,3 +306,67 @@
                                                     <div class="flex-1">
                                                         <div class="flex items-center space-x-2 mb-1">
                                                             <span class="text-sm font-semibold">{{ reply.user.username }}</span>
+                                                            <span class="text-xs text-gray-400">{{ reply.created_at|timesince }} ago</span>
+                                                        </div>
+                                                        <p class="text-sm text-gray-300">{{ reply.content }}</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {% endfor %}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <div class="text-center py-8 text-gray-400">
+                                <i class="fas fa-comments text-4xl mb-3 opacity-50"></i>
+                                <p>No comments yet. Be the first to comment!</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="lg:col-span-1">
+                    <!-- Related Videos -->
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h3 class="text-xl font-bold mb-4">Related Videos</h3>
+                        <div class="space-y-4">
+                            {% for related_video in related_videos %}
+                            <a href="/videos/{{ related_video.id }}" class="video-card block glass-effect rounded-xl overflow-hidden group">
+                                <div class="relative aspect-video overflow-hidden">
+                                    {% if related_video.thumbnail %}
+                                    <img src="{{ related_video.thumbnail.url }}" alt="{{ related_video.title }}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110">
+                                    {% else %}
+                                    <div class="w-full h-full bg-gradient-to-br from-gray-800 to-gray-900 flex items-center justify-center">
+                                        <i class="fas fa-video text-3xl text-gray-600"></i>
+                                    </div>
+                                    {% endif %}
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent p-2 sm:p-3 flex flex-col justify-end z-10">
+                                        <h4 class="text-xs sm:text-sm font-bold line-clamp-2 mb-1 leading-tight">{{ related_video.title }}</h4>
+                                        <div class="flex items-center justify-between gap-2 text-xs text-gray-400 mt-auto">
+                                            <span class="whitespace-nowrap">{{ related_video.views_count }} views</span>
+                                            <span class="whitespace-nowrap">{{ related_video.uploaded_at|date:"M d" }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                            {% empty %}
+                            <p class="text-gray-400 text-sm">No related videos found.</p>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div class="glass-effect rounded-2xl p-8 max-w-md w-full mx-4">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold">Share Video</h3>
+                <button id="closeShareModal" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center">
+                    <i class="fas fa-times"></i>
