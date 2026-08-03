@@ -370,3 +370,68 @@
                 <h3 class="text-2xl font-bold">Share Video</h3>
                 <button id="closeShareModal" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center">
                     <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Video Link</label>
+                    <div class="flex items-center space-x-2">
+                        <input type="text" id="videoLink" readonly value="{{ request.build_absolute_uri }}" class="flex-1 px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-white">
+                        <button id="copyLink" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Share on</label>
+                    <div class="grid grid-cols-3 gap-3">
+                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri|urlencode }}" target="_blank" class="p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-center">
+                            <i class="fab fa-facebook text-2xl mb-2"></i>
+                            <p class="text-xs">Facebook</p>
+                        </a>
+                        <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri|urlencode }}&text={{ video.title|urlencode }}" target="_blank" class="p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-center">
+                            <i class="fab fa-twitter text-2xl mb-2"></i>
+                            <p class="text-xs">Twitter</p>
+                        </a>
+                        <a href="https://wa.me/?text={{ video.title|urlencode }}%20{{ request.build_absolute_uri|urlencode }}" target="_blank" class="p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-center">
+                            <i class="fab fa-whatsapp text-2xl mb-2"></i>
+                            <p class="text-xs">WhatsApp</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+    <script>
+        // Initialize Plyr player
+        const player = new Plyr('#player', {
+            controls: ['play-large', 'play', 'progress', 'current-time', 'duration', 'mute', 'volume', 'settings', 'fullscreen', 'pip'],
+            settings: ['quality', 'speed'],
+            speed: {
+                selected: 1,
+                options: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]
+            },
+            keyboard: {
+                focused: true,
+                global: false
+            },
+            tooltips: {
+                controls: true,
+                seek: true
+            }
+        });
+
+        // Track watch time
+        let watchStartTime = Date.now();
+        let lastWatchPosition = 0;
+        const videoId = {{ video.id }};
+
+        player.on('play', () => {
+            watchStartTime = Date.now();
+        });
+
+        player.on('timeupdate', () => {
+            lastWatchPosition = player.currentTime;
+        });
