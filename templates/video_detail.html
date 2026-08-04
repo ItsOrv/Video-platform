@@ -435,3 +435,68 @@
         player.on('timeupdate', () => {
             lastWatchPosition = player.currentTime;
         });
+
+        player.on('ended', () => {
+            saveWatchHistory(true);
+        });
+
+        // Save watch history when leaving page
+        window.addEventListener('beforeunload', () => {
+            saveWatchHistory(false);
+        });
+
+        function saveWatchHistory(completed) {
+            if (!{{ user.is_authenticated|yesno:"true,false" }}) return;
+            
+            const watchDuration = Math.floor((Date.now() - watchStartTime) / 1000);
+            navigator.sendBeacon('/api/videos/' + videoId + '/watch-history/', JSON.stringify({
+                watch_duration: watchDuration,
+                watch_position: Math.floor(lastWatchPosition),
+                completed: completed
+            }));
+        }
+
+        // Like/Dislike functionality
+        const likeBtn = document.getElementById('likeBtn');
+        const dislikeBtn = document.getElementById('dislikeBtn');
+        const favoriteBtn = document.getElementById('favoriteBtn');
+        const shareBtn = document.getElementById('shareBtn');
+
+        {% if user.is_authenticated %}
+        likeBtn.addEventListener('click', () => toggleLike(true));
+        dislikeBtn.addEventListener('click', () => toggleLike(false));
+        favoriteBtn.addEventListener('click', toggleFavorite);
+        {% endif %}
+
+        shareBtn.addEventListener('click', () => {
+            document.getElementById('shareModal').classList.remove('hidden');
+            document.getElementById('shareModal').classList.add('flex');
+        });
+
+        document.getElementById('closeShareModal').addEventListener('click', () => {
+            document.getElementById('shareModal').classList.add('hidden');
+            document.getElementById('shareModal').classList.remove('flex');
+        });
+
+        document.getElementById('copyLink').addEventListener('click', () => {
+            const linkInput = document.getElementById('videoLink');
+            linkInput.select();
+            document.execCommand('copy');
+            alert('Link copied to clipboard!');
+        });
+
+        function toggleLike(isLike) {
+            fetch('/api/videos/{{ video.id }}/like/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                },
+                body: JSON.stringify({ is_like: isLike })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('likeCount').textContent = data.likes_count;
+                document.getElementById('dislikeCount').textContent = data.dislikes_count;
+                if (data.user_liked) {
+                    likeBtn.classList.add('active');
