@@ -500,3 +500,68 @@
                 document.getElementById('dislikeCount').textContent = data.dislikes_count;
                 if (data.user_liked) {
                     likeBtn.classList.add('active');
+                    dislikeBtn.classList.remove('active');
+                } else if (data.user_disliked) {
+                    dislikeBtn.classList.add('active');
+                    likeBtn.classList.remove('active');
+                } else {
+                    likeBtn.classList.remove('active');
+                    dislikeBtn.classList.remove('active');
+                }
+            });
+        }
+
+        function toggleFavorite() {
+            fetch('/api/videos/{{ video.id }}/favorite/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.is_favorite) {
+                    favoriteBtn.querySelector('i').classList.remove('far');
+                    favoriteBtn.querySelector('i').classList.add('fas');
+                    favoriteBtn.classList.add('active');
+                } else {
+                    favoriteBtn.querySelector('i').classList.remove('fas');
+                    favoriteBtn.querySelector('i').classList.add('far');
+                    favoriteBtn.classList.remove('active');
+                }
+            });
+        }
+
+        // Comment functionality
+        const commentForm = document.getElementById('commentForm');
+        if (commentForm) {
+            commentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const content = document.getElementById('commentInput').value.trim();
+                if (!content) return;
+
+                fetch('/api/videos/{{ video.id }}/comments/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                    },
+                    body: JSON.stringify({ content: content })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    location.reload();
+                });
+            });
+        }
+
+        // Toggle description
+        const toggleDescription = document.getElementById('toggleDescription');
+        const description = document.getElementById('description');
+        if (toggleDescription) {
+            toggleDescription.addEventListener('click', () => {
+                if (description.classList.contains('line-clamp-3')) {
+                    description.classList.remove('line-clamp-3');
+                    toggleDescription.textContent = 'Show less';
+                } else {
