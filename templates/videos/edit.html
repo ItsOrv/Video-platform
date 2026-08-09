@@ -71,3 +71,26 @@
                     </label>
                     <label class="flex items-center">
                         <input type="checkbox" name="is_active" {% if video.is_active %}checked{% endif %} class="mr-2">
+                        <span>Active</span>
+                    </label>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-2">Price</label>
+                    <input type="number" name="price" step="0.01" min="0" value="{{ video.price }}" class="w-full px-4 py-3 rounded-lg bg-white/5 border border-white/10 focus:outline-none focus:border-purple-500">
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button type="submit" class="flex-1 py-3 rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 font-medium transition-all">
+                        <i class="fas fa-save mr-2"></i>Save Changes
+                    </button>
+                    <a href="/videos/{{ video.id }}/" class="px-6 py-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 font-medium transition-all">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+
