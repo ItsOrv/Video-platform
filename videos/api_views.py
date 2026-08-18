@@ -81,6 +81,71 @@ class CommentListView(APIView):
         comments_data = []
         for comment in comments:
             # Get replies for this comment
+            replies = Comment.objects.filter(parent=comment).order_by('created_at')
+            replies_data = []
+            for reply in replies:
+                replies_data.append({
+                    'id': reply.id,
+                    'user': reply.user.username,
+                    'content': reply.content,
+                    'created_at': reply.created_at.isoformat(),
+                    'likes_count': reply.get_likes_count(),
+                    'is_edited': reply.is_edited,
+                })
+            
+            comments_data.append({
+                'id': comment.id,
+                'user': comment.user.username,
+                'content': comment.content,
+                'created_at': comment.created_at.isoformat(),
+                'likes_count': comment.get_likes_count(),
+                'replies_count': comment.get_replies_count(),
+                'is_edited': comment.is_edited,
+                'replies': replies_data,
+            })
+        
+        return Response(comments_data)
+
+
+class CommentCreateView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, video_id):
+        video = get_object_or_404(Video, id=video_id)
+        content = request.data.get('content', '').strip()
+        parent_id = request.data.get('parent_id')
+        
+        if not content:
+            return Response({'error': 'Content is required'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        parent = None
+        if parent_id:
+            try:
+                parent = Comment.objects.get(id=parent_id, video=video)
+            except Comment.DoesNotExist:
+                pass
+        
+        comment = Comment.objects.create(
+            video=video,
+            user=request.user,
+            content=content,
+            parent=parent
+        )
+        
+        return Response({
+            'id': comment.id,
+            'user': comment.user.username,
+            'content': comment.content,
+            'created_at': comment.created_at.isoformat(),
+        }, status=status.HTTP_201_CREATED)
+
+
+class CommentLikeView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, comment_id):
+        comment = get_object_or_404(Comment, id=comment_id)
+        like, created = CommentLike.objects.get_or_create(
     def get(self, request):
         videos = Video.objects.all()
         serializer = VideoSerializer(videos, many=True)
