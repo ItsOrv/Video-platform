@@ -146,7 +146,69 @@ class CommentLikeView(APIView):
     def post(self, request, comment_id):
         comment = get_object_or_404(Comment, id=comment_id)
         like, created = CommentLike.objects.get_or_create(
+            user=request.user,
+            comment=comment
+        )
+        
+        if not created:
+            like.delete()
+            return Response({'likes_count': comment.get_likes_count(), 'is_liked': False})
+        
+        return Response({'likes_count': comment.get_likes_count(), 'is_liked': True})
+
+
+class WatchHistoryView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, video_id):
+        video = get_object_or_404(Video, id=video_id)
+        watch_duration = request.data.get('watch_duration', 0)
+        watch_position = request.data.get('watch_position', 0)
+        completed = request.data.get('completed', False)
+        
+        history, created = WatchHistory.objects.get_or_create(
+            user=request.user,
+            video=video
+        )
+        
+        history.watch_duration = watch_duration
+        history.watch_position = watch_position
+        history.completed = completed
+        history.save()
+        
+        return Response({'success': True})
+
+
+class VideoSearchView(APIView):
+    permission_classes = [AllowAny]
+
     def get(self, request):
-        videos = Video.objects.all()
-        serializer = VideoSerializer(videos, many=True)
-        return Response(serializer.data)
+        query = request.GET.get('q', '').strip()
+        category = request.GET.get('category')
+        sort = request.GET.get('sort', 'relevance')
+        
+        videos = Video.objects.filter(is_active=True)
+        
+        if query:
+            videos = videos.filter(
+                Q(title__icontains=query) |
+                Q(description__icontains=query) |
+                Q(tags__name__icontains=query)
+            ).distinct()
+        
+        if category:
+            videos = videos.filter(category__slug=category)
+        
+        # Premium/Free filter
+        premium = request.GET.get('premium') == 'true'
+        free = request.GET.get('free') == 'true'
+        if premium:
+            videos = videos.filter(is_premium=True)
+        if free:
+            videos = videos.filter(is_premium=False)
+        
+        # Duration filter
+        duration = request.GET.get('duration')
+        if duration == 'short':
+            videos = videos.filter(duration__lt=300)  # < 5 minutes
+        elif duration == 'medium':
