@@ -212,3 +212,68 @@ class VideoSearchView(APIView):
         if duration == 'short':
             videos = videos.filter(duration__lt=300)  # < 5 minutes
         elif duration == 'medium':
+            videos = videos.filter(duration__gte=300, duration__lte=1200)  # 5-20 minutes
+        elif duration == 'long':
+            videos = videos.filter(duration__gt=1200)  # > 20 minutes
+        
+        # Date filter
+        date_filter = request.GET.get('date')
+        if date_filter == 'today':
+            videos = videos.filter(uploaded_at__date=datetime.now().date())
+        elif date_filter == 'week':
+            videos = videos.filter(uploaded_at__gte=datetime.now() - timedelta(days=7))
+        elif date_filter == 'month':
+            videos = videos.filter(uploaded_at__gte=datetime.now() - timedelta(days=30))
+        elif date_filter == 'year':
+            videos = videos.filter(uploaded_at__gte=datetime.now() - timedelta(days=365))
+        
+        if sort == 'date':
+            videos = videos.order_by('-uploaded_at')
+        elif sort == 'views':
+            videos = videos.order_by('-views_count')
+        elif sort == 'rating':
+            videos = videos.annotate(
+                likes_count=Count('likes', filter=Q(likes__is_like=True))
+            ).order_by('-likes_count')
+        else:  # relevance
+            videos = videos.order_by('-views_count', '-uploaded_at')
+        
+        limit = int(request.GET.get('limit', 50))
+        videos_list = list(videos[:limit])
+        
+        # Serialize manually to include thumbnail URL
+        results = []
+        for video in videos_list:
+            results.append({
+                'id': video.id,
+                'title': video.title,
+                'description': video.description,
+                'thumbnail': video.thumbnail.url if video.thumbnail else None,
+                'views_count': video.views_count,
+                'uploaded_at': video.uploaded_at.isoformat(),
+                'is_premium': video.is_premium,
+            })
+        
+        return Response(results)
+
+
+class PlaylistCreateView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+        name = request.data.get('name', '').strip()
+        description = request.data.get('description', '').strip()
+        is_public = request.data.get('is_public', True)
+        
+        if not name:
+            return Response({'error': 'Name is required'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        playlist = Playlist.objects.create(
+            name=name,
+            description=description,
+            user=request.user,
+            is_public=is_public
+        )
+        
+        return Response({
+            'id': playlist.id,
