@@ -277,3 +277,67 @@ class PlaylistCreateView(APIView):
         
         return Response({
             'id': playlist.id,
+            'name': playlist.name,
+        }, status=status.HTTP_201_CREATED)
+
+
+class PlaylistAddVideoView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, playlist_id):
+        playlist = get_object_or_404(Playlist, id=playlist_id, user=request.user)
+        video_id = request.data.get('video_id')
+        
+        if not video_id:
+            return Response({'error': 'video_id is required'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        video = get_object_or_404(Video, id=video_id)
+        
+        playlist_video, created = PlaylistVideo.objects.get_or_create(
+            playlist=playlist,
+            video=video
+        )
+        
+        if not created:
+            return Response({'error': 'Video already in playlist'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        return Response({'success': True})
+
+
+class PlaylistRemoveVideoView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, playlist_id):
+        playlist = get_object_or_404(Playlist, id=playlist_id, user=request.user)
+        video_id = request.data.get('video_id')
+        
+        if not video_id:
+            return Response({'error': 'video_id is required'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        PlaylistVideo.objects.filter(playlist=playlist, video_id=video_id).delete()
+        
+        return Response({'success': True})
+
+
+class PlaylistUpdateView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def put(self, request, playlist_id):
+        playlist = get_object_or_404(Playlist, id=playlist_id, user=request.user)
+        
+        name = request.data.get('name', '').strip()
+        description = request.data.get('description', '').strip()
+        is_public = request.data.get('is_public', playlist.is_public)
+        
+        if name:
+            playlist.name = name
+        if description is not None:
+            playlist.description = description
+        playlist.is_public = is_public
+        playlist.save()
+        
+        return Response({
+            'id': playlist.id,
+            'name': playlist.name,
+            'description': playlist.description,
+            'is_public': playlist.is_public,
