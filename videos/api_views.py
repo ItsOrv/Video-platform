@@ -341,3 +341,68 @@ class PlaylistUpdateView(APIView):
             'name': playlist.name,
             'description': playlist.description,
             'is_public': playlist.is_public,
+        })
+
+
+class PlaylistDeleteView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def delete(self, request, playlist_id):
+        playlist = get_object_or_404(Playlist, id=playlist_id, user=request.user)
+        playlist.delete()
+        return Response({'success': True})
+
+
+class PlaylistReorderView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, playlist_id):
+        playlist = get_object_or_404(Playlist, id=playlist_id, user=request.user)
+        video_orders = request.data.get('video_orders', [])  # List of {video_id: order}
+        
+        for item in video_orders:
+            video_id = item.get('video_id')
+            order = item.get('order', 0)
+            PlaylistVideo.objects.filter(
+                playlist=playlist,
+                video_id=video_id
+            ).update(order=order)
+        
+        return Response({'success': True})
+
+
+class PlaylistDetailView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, playlist_id):
+        playlist = get_object_or_404(Playlist, id=playlist_id)
+        
+        # Check if playlist is public or user owns it
+        if not playlist.is_public and request.user != playlist.user:
+            return Response({'error': 'Playlist not found'}, status=status.HTTP_404_NOT_FOUND)
+        
+        videos = playlist.playlistvideo_set.all().select_related('video').order_by('order', '-added_at')
+        videos_data = []
+        for pv in videos:
+            videos_data.append({
+                'id': pv.video.id,
+                'title': pv.video.title,
+                'thumbnail': pv.video.thumbnail.url if pv.video.thumbnail else None,
+                'duration': pv.video.duration,
+                'views_count': pv.video.views_count,
+                'order': pv.order,
+            })
+        
+        return Response({
+            'id': playlist.id,
+            'name': playlist.name,
+            'description': playlist.description,
+            'is_public': playlist.is_public,
+            'user': playlist.user.username,
+            'videos': videos_data,
+        })
+
+
+class UserFollowView(APIView):
+    permission_classes = [IsAuthenticated]
+
