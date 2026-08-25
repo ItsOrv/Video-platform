@@ -406,3 +406,54 @@ class PlaylistDetailView(APIView):
 class UserFollowView(APIView):
     permission_classes = [IsAuthenticated]
 
+    def post(self, request, user_id):
+        from accounts.models import CustomUser
+        user_to_follow = get_object_or_404(CustomUser, id=user_id)
+        
+        if user_to_follow == request.user:
+            return Response({'error': 'Cannot follow yourself'}, status=status.HTTP_400_BAD_REQUEST)
+        
+        follow, created = UserFollow.objects.get_or_create(
+            follower=request.user,
+            following=user_to_follow
+        )
+        
+        if not created:
+            follow.delete()
+            return Response({'is_following': False})
+        
+        return Response({'is_following': True})
+
+
+class UserFollowersView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, user_id):
+        from accounts.models import CustomUser
+        user = get_object_or_404(CustomUser, id=user_id)
+        
+        followers = UserFollow.objects.filter(following=user).select_related('follower')
+        followers_data = [{
+            'id': f.follower.id,
+            'username': f.follower.username,
+            'followed_at': f.created_at.isoformat(),
+        } for f in followers]
+        
+        return Response(followers_data)
+
+
+class UserFollowingView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, user_id):
+        from accounts.models import CustomUser
+        user = get_object_or_404(CustomUser, id=user_id)
+        
+        following = UserFollow.objects.filter(follower=user).select_related('following')
+        following_data = [{
+            'id': f.following.id,
+            'username': f.following.username,
+            'followed_at': f.created_at.isoformat(),
+        } for f in following]
+        
+        return Response(following_data)
