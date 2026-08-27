@@ -77,3 +77,37 @@ def verify_signed_url(video_id, user_id, expires, signature):
     ).hexdigest()
     
     return hmac.compare_digest(signature, expected_signature)
+
+
+def check_video_access(user, video):
+    """
+    Check if user has access to a video
+    """
+    # Free videos are always accessible
+    if not video.is_premium:
+        return True
+    
+    # Check subscription
+    if user.has_active_subscription():
+        return True
+    
+    # Check if user purchased the video
+    if user.has_paid_for_video(video):
+        return True
+    
+    return False
+
+
+def encrypt_video_key(video_id, user_id):
+    """
+    Encrypt video decryption key for DRM
+    """
+    secret_key = settings.SECRET_KEY
+    
+    # In production, use proper encryption (AES, etc.)
+    # This is a simplified example
+    key = f"{video_id}:{user_id}:{secret_key}"
+    encrypted_key = hashlib.sha256(key.encode()).hexdigest()
+    
+    return encrypted_key
+
