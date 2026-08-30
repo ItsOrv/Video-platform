@@ -1,7 +1,7 @@
 from django.conf import settings
 from django.db import models
-
-from django.conf import settings
+from django.utils import timezone
+from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 
 class Video(models.Model):
