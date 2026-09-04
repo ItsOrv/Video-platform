@@ -71,3 +71,67 @@ def generate_thumbnail(video_id):
         
         try:
             cmd = [
+                'ffmpeg',
+                '-i', video_path,
+                '-ss', '00:00:01',
+                '-vframes', '1',
+                '-q:v', '2',
+                thumbnail_path
+            ]
+            subprocess.run(cmd, capture_output=True, text=True, check=True)
+            
+            # Open and resize thumbnail
+            if os.path.exists(thumbnail_path):
+                img = Image.open(thumbnail_path)
+                img.thumbnail((1280, 720), Image.Resampling.LANCZOS)
+                
+                # Save to video thumbnail field
+                with open(thumbnail_path, 'rb') as f:
+                    video.thumbnail.save(
+                        f'thumbnails/{video.id}.jpg',
+                        ContentFile(f.read()),
+                        save=True
+                    )
+                
+                # Clean up temporary file
+                os.remove(thumbnail_path)
+        except subprocess.CalledProcessError as e:
+            print(f"Error generating thumbnail: {e}")
+        except Exception as e:
+            print(f"Error processing thumbnail: {e}")
+    
+    except Video.DoesNotExist:
+        print(f"Video {video_id} not found")
+    except Exception as e:
+        print(f"Error in generate_thumbnail: {e}")
+
+
+@shared_task
+def update_video_analytics(video_id):
+    """
+    Update aggregated analytics for a video
+    """
+    try:
+        from analytics.models import VideoAnalytics, VideoView
+        
+        video = Video.objects.get(id=video_id)
+        
+        # Get or create analytics
+        analytics, created = VideoAnalytics.objects.get_or_create(video=video)
+        
+        # Update statistics
+        views = VideoView.objects.filter(video=video)
+        analytics.total_views = views.count()
+        analytics.unique_viewers = views.values('user').distinct().count()
+        
+        # Calculate average watch time
+        from django.db.models import Sum
+        total_watch_time = views.aggregate(
+            total=Sum('watch_duration')
+        )['total'] or 0
+        if analytics.total_views > 0:
+            analytics.average_watch_time = total_watch_time // analytics.total_views
+        
+        # Calculate completion rate
+        completed_views = views.filter(completed=True).count()
+        if analytics.total_views > 0:
