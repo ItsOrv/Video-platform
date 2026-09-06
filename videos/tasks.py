@@ -135,3 +135,43 @@ def update_video_analytics(video_id):
         # Calculate completion rate
         completed_views = views.filter(completed=True).count()
         if analytics.total_views > 0:
+            analytics.completion_rate = (completed_views / analytics.total_views) * 100
+        
+        # Update counts
+        analytics.likes_count = video.get_likes_count()
+        analytics.dislikes_count = video.get_dislikes_count()
+        analytics.comments_count = video.get_comments_count()
+        
+        analytics.save()
+    
+    except Video.DoesNotExist:
+        print(f"Video {video_id} not found")
+    except Exception as e:
+        print(f"Error updating analytics: {e}")
+
+
+@shared_task
+def cleanup_old_files():
+    """
+    Clean up old temporary files and inactive videos
+    """
+    try:
+        # Delete files for videos that have been deleted
+        # This is a placeholder - implement based on your needs
+        pass
+    except Exception as e:
+        print(f"Error in cleanup: {e}")
+
+
+@shared_task
+def send_video_notification(video_id, user_ids):
+    """
+    Send notification to users about new video
+    """
+    try:
+        # Implement notification logic
+        # This could send emails, push notifications, etc.
+        pass
+    except Exception as e:
+        print(f"Error sending notifications: {e}")
+
