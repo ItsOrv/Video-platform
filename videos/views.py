@@ -1,16 +1,34 @@
-from django.shortcuts import render
-from .models import Video
+from django.shortcuts import render, get_object_or_404, redirect
+from django.db.models import Q, Count, Sum
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.core.files.storage import default_storage
+from django.core.files.base import ContentFile
+from django.conf import settings
+import os
+from .models import Video, Comment, WatchHistory, Playlist, VideoFavorite, UserFollow
+from categories.models import Category
+from tags.models import Tag
 
 def index(request):
     # Get featured videos for the homepage
     try:
         featured_videos = list(Video.objects.filter(is_active=True, is_featured=True)[:6])
-        trending_videos = list(Video.objects.filter(is_active=True).order_by('-uploaded_at')[:8])
+        trending_videos = list(Video.objects.filter(is_active=True).order_by('-views_count', '-uploaded_at')[:8])
         all_videos = list(Video.objects.filter(is_active=True)[:12])
+        
+        # Get continue watching for authenticated users
+        continue_watching = []
+        if request.user.is_authenticated:
+            continue_watching = WatchHistory.objects.filter(
+                user=request.user,
+                completed=False
+            ).order_by('-watched_at')[:6]
     except Exception as e:
         featured_videos = []
         trending_videos = []
         all_videos = []
+        continue_watching = []
     
     # Create default categories if none exist
     categories = [
@@ -69,6 +87,7 @@ def index(request):
         'categories': categories,
         'premium_plans': premium_plans,
         'live_streams': live_streams,
+        'continue_watching': continue_watching,
     }
     return render(request, 'index.html', context)
 
@@ -102,3 +121,34 @@ def handler404(request, exception):
 
 def handler500(request):
     return render(request, 'index.html', status=500)
+
+def video_detail(request, video_id):
+    video = get_object_or_404(Video, id=video_id, is_active=True)
+    
+    # Increment view count
+    video.views_count += 1
+    video.save(update_fields=['views_count'])
+    
+    # Get comments
+    comments = Comment.objects.filter(video=video, parent=None).order_by('-created_at')[:50]
+    
+    # Get related videos (same category or similar tags)
+    related_videos = Video.objects.filter(
+        is_active=True
+    ).exclude(id=video.id)
+    
+    if video.category:
+        related_videos = related_videos.filter(category=video.category)
+    
+    if video.tags.exists():
+        related_videos = related_videos.filter(tags__in=video.tags.all()).distinct()
+    
+    related_videos = related_videos[:10]
+    
+    # Get user's like/dislike status
+    user_liked = None
+    user_favorited = False
+    if request.user.is_authenticated:
+        try:
+            like = video.likes.get(user=request.user)
+            user_liked = like.is_like
