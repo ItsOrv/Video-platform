@@ -152,3 +152,68 @@ def video_detail(request, video_id):
         try:
             like = video.likes.get(user=request.user)
             user_liked = like.is_like
+        except:
+            pass
+        user_favorited = video.favorited_by.filter(user=request.user).exists()
+    
+    context = {
+        'video': video,
+        'comments': comments,
+        'related_videos': related_videos,
+        'user_liked': user_liked,
+        'user_favorited': user_favorited,
+    }
+    return render(request, 'video_detail.html', context)
+
+@login_required
+def user_profile(request):
+    user = request.user
+    
+    # Get user stats
+    uploaded_videos = Video.objects.filter(uploaded_by=user, is_active=True)
+    total_views = uploaded_videos.aggregate(total=Sum('views_count'))['total'] or 0
+    uploaded_count = uploaded_videos.count()
+    
+    # Get playlists
+    playlists = Playlist.objects.filter(user=user)
+    
+    # Get favorites
+    favorites = VideoFavorite.objects.filter(user=user).select_related('video')[:50]
+    
+    # Get watch history
+    watch_history = WatchHistory.objects.filter(user=user).select_related('video').order_by('-watched_at')[:50]
+    
+    # Get followers/following counts
+    followers_count = UserFollow.objects.filter(following=user).count()
+    following_count = UserFollow.objects.filter(follower=user).count()
+    
+    context = {
+        'user': user,
+        'uploaded_videos': uploaded_videos,
+        'total_views': total_views,
+        'uploaded_count': uploaded_count,
+        'playlists': playlists,
+        'favorites': favorites,
+        'watch_history': watch_history,
+        'followers_count': followers_count,
+        'following_count': following_count,
+    }
+    return render(request, 'user_profile.html', context)
+
+@login_required
+def watch_history_page(request):
+    watch_history = WatchHistory.objects.filter(user=request.user).select_related('video').order_by('-watched_at')
+    
+    context = {
+        'watch_history': watch_history,
+    }
+    return render(request, 'watch_history.html', context)
+
+@login_required
+def playlists_page(request):
+    playlists = Playlist.objects.filter(user=request.user).prefetch_related('videos')
+    
+    context = {
+        'playlists': playlists,
+    }
+    return render(request, 'playlists.html', context)
