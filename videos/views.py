@@ -217,3 +217,68 @@ def playlists_page(request):
         'playlists': playlists,
     }
     return render(request, 'playlists.html', context)
+
+@login_required
+def playlist_detail(request, playlist_id):
+    playlist = get_object_or_404(Playlist, id=playlist_id, user=request.user)
+    playlist_videos = playlist.playlistvideo_set.all().select_related('video').order_by('order', '-added_at')
+    
+    context = {
+        'playlist': playlist,
+        'playlist_videos': playlist_videos,
+    }
+    return render(request, 'playlist_detail.html', context)
+
+def search_page(request):
+    query = request.GET.get('q', '').strip()
+    videos = []
+    
+    if query:
+        videos = Video.objects.filter(
+            is_active=True
+        ).filter(
+            Q(title__icontains=query) |
+            Q(description__icontains=query) |
+            Q(tags__name__icontains=query)
+        ).distinct().order_by('-uploaded_at')
+    
+    context = {
+        'query': query,
+        'videos': videos,
+    }
+    return render(request, 'search.html', context)
+
+def about_page(request):
+    """About Us page"""
+    return render(request, 'about.html')
+
+def contact_page(request):
+    """Contact page"""
+    return render(request, 'contact.html')
+
+def privacy_page(request):
+    """Privacy Policy page"""
+    return render(request, 'privacy.html')
+
+def terms_page(request):
+    """Terms of Service page"""
+    return render(request, 'terms.html')
+
+
+@login_required
+def upload_video(request):
+    """Upload a new video"""
+    if request.method == 'POST':
+        title = request.POST.get('title', '').strip()
+        description = request.POST.get('description', '').strip()
+        video_file = request.FILES.get('video_file')
+        thumbnail = request.FILES.get('thumbnail')
+        category_id = request.POST.get('category')
+        tags_input = request.POST.get('tags', '')
+        is_premium = request.POST.get('is_premium') == 'on'
+        price = request.POST.get('price', '0.00')
+        is_featured = request.POST.get('is_featured') == 'on'
+        
+        if not title or not video_file:
+            messages.error(request, 'Title and video file are required.')
+        else:
