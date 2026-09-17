@@ -347,3 +347,67 @@ def edit_video(request, video_id):
         # Update thumbnail if provided
         if request.FILES.get('thumbnail'):
             video.thumbnail = request.FILES.get('thumbnail')
+        
+        # Update category
+        category_id = request.POST.get('category')
+        if category_id:
+            try:
+                category = Category.objects.get(id=category_id)
+                video.category = category
+            except Category.DoesNotExist:
+                pass
+        
+        # Update tags
+        tags_input = request.POST.get('tags', '')
+        if tags_input:
+            video.tags.clear()
+            tag_names = [tag.strip() for tag in tags_input.split(',')]
+            for tag_name in tag_names:
+                if tag_name:
+                    tag, created = Tag.objects.get_or_create(
+                        name=tag_name,
+                        defaults={'slug': tag_name.lower().replace(' ', '-')}
+                    )
+                    video.tags.add(tag)
+        
+        video.is_premium = request.POST.get('is_premium') == 'on'
+        price = request.POST.get('price', '0.00')
+        video.price = float(price) if price else 0.00
+        video.is_featured = request.POST.get('is_featured') == 'on'
+        video.is_active = request.POST.get('is_active') == 'on'
+        
+        video.save()
+        messages.success(request, 'Video updated successfully!')
+        return redirect('videos:video_detail', video_id=video.id)
+    
+    categories = Category.objects.filter(is_active=True)
+    video_tags = ', '.join([tag.name for tag in video.tags.all()])
+    
+    context = {
+        'video': video,
+        'categories': categories,
+        'video_tags': video_tags,
+    }
+    return render(request, 'videos/edit.html', context)
+
+
+@login_required
+def delete_video(request, video_id):
+    """Delete a video"""
+    video = get_object_or_404(Video, id=video_id, uploaded_by=request.user)
+    
+    if request.method == 'POST':
+        # Delete video file and thumbnail
+        if video.file:
+            video.file.delete()
+        if video.thumbnail:
+            video.thumbnail.delete()
+        
+        video.delete()
+        messages.success(request, 'Video deleted successfully!')
+        return redirect('profile')
+    
+    context = {
+        'video': video,
+    }
+    return render(request, 'videos/delete.html', context)
