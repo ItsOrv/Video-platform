@@ -1,21 +1,23 @@
-# Orv Hub - Premium Video Streaming Platform
+# Orv Hub - Video Streaming Platform
 
-A modern, responsive video streaming platform built with Django, featuring live streaming capabilities, premium content management, and a professional user interface.
+A comprehensive video streaming platform built with Django, featuring content management, user subscriptions, payment processing, and analytics.
 
 ## Overview
 
-Orv Hub is a full-featured video streaming platform designed for delivering premium video content with support for live streaming, video categorization, user authentication, and subscription management. The platform features a responsive design optimized for both desktop and mobile devices.
+Orv Hub is a full-featured video streaming platform designed for delivering premium and free video content. The platform includes live streaming capabilities, user authentication, subscription management, content moderation, and comprehensive analytics.
 
 ## Features
 
-### Core Functionality
-- **Video Management**: Upload, organize, and stream video content
-- **Live Streaming**: Real-time live streaming capabilities
-- **User Authentication**: Secure user registration and login system
-- **Premium Content**: Support for premium and free content tiers
-- **Categories**: Organized content categorization system
-- **Search & Filter**: Advanced search and filtering options
-- **Responsive Design**: Fully optimized for mobile and desktop devices
+### Content Management
+- Video upload and streaming with thumbnail support
+- Live streaming capabilities
+- Video categorization and tagging system
+- Playlist creation and management
+- Premium and free content tiers
+- Video pricing and purchase system
+- Featured content management
+- Watch history tracking
+- Video duration and metadata management
 
 ### Technical Features
 - RESTful API architecture
