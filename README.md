@@ -19,36 +19,68 @@ Orv Hub is a full-featured video streaming platform designed for delivering prem
 - Watch history tracking
 - Video duration and metadata management
 
-### Technical Features
-- RESTful API architecture
-- Token-based authentication
-- Media file management
-- Database migrations
-- Static file serving
-- CSRF protection
-- Session management
+### User Management
+- Custom user authentication system
+- User profiles with avatar and bio
+- User following system
+- Watch history and favorites
+- Comment system with nested replies
+- Like and dislike functionality for videos and comments
+
+### Subscription & Payments
+- Subscription plans (monthly and yearly)
+- Individual video purchases
+- Payment processing integration
+- Payment history tracking
+- Subscription expiry management
+- Transaction management
+
+### Content Organization
+- Category-based organization
+- Tag system for content discovery
+- Advanced search and filtering
+- Trending content
+- Browse by category
+
+### Platform Features
+- Content moderation and reporting system
+- Analytics dashboard for users, videos, and platform
+- RESTful API with token authentication
+- Responsive design for mobile and desktop
+- DRM support for secure video streaming
 
 ## Technology Stack
 
-- **Backend**: Django 4.x
-- **Database**: SQLite (development) / PostgreSQL (production ready)
-- **Frontend**: HTML5, CSS3, JavaScript
-- **Styling**: Tailwind CSS
-- **Icons**: Font Awesome
-- **API**: Django REST Framework
-- **Task Queue**: Celery (configured)
-- **Cache**: Redis (configured)
+### Backend
+- Django 4.x
+- Django REST Framework
+- Celery for background tasks
+- Redis for caching and task queue
+
+### Database
+- SQLite (development)
+- PostgreSQL ready (production)
+
+### Frontend
+- HTML5, CSS3, JavaScript
+- Responsive design
+
+### Infrastructure
+- Docker and Docker Compose support
+- Gunicorn for production deployment
+- WhiteNoise for static file serving
+- AWS S3 ready for media storage
 
 ## Project Structure
 
 ```
 Video-platform/
 ├── accounts/          # User authentication and profile management
-├── videos/            # Video content management
-├── payments/          # Payment processing
+├── videos/            # Video content management and streaming
+├── payments/          # Payment processing and subscriptions
 ├── categories/        # Category management
 ├── tags/              # Tagging system
-├── moderation/        # Content moderation
+├── moderation/        # Content moderation and reporting
 ├── analytics/         # Analytics and reporting
 ├── templates/         # HTML templates
 ├── static/            # Static files (CSS, JS, images)
@@ -64,27 +96,38 @@ Video-platform/
 - Python 3.8 or higher
 - pip
 - virtualenv (recommended)
+- Redis (for Celery and caching)
+- PostgreSQL (optional, for production)
 
 ### Setup Instructions
 
-1. **Clone the repository**
+1. Clone the repository
    ```bash
    git clone <repository-url>
    cd Video-platform
    ```
 
-2. **Create and activate virtual environment**
+2. Create and activate virtual environment
    ```bash
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
-3. **Install dependencies**
+3. Install dependencies
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Run migrations**
+4. Configure environment variables
+   Create a `.env` file in the project root:
+   ```env
+   SECRET_KEY=your-secret-key-here
+   DEBUG=True
+   ALLOWED_HOSTS=localhost,127.0.0.1
+   DATABASE_URL=sqlite:///db.sqlite3
+   CELERY_BROKER_URL=redis://localhost:6379/0
+   EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
+   PAYMENT_GATEWAY_KEY=your-payment-gateway-key
    ```bash
    python manage.py makemigrations
    python manage.py migrate
