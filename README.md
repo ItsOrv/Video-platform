@@ -128,46 +128,84 @@ Video-platform/
    CELERY_BROKER_URL=redis://localhost:6379/0
    EMAIL_BACKEND=django.core.mail.backends.console.EmailBackend
    PAYMENT_GATEWAY_KEY=your-payment-gateway-key
+   ```
+
+5. Run migrations
    ```bash
    python manage.py makemigrations
    python manage.py migrate
    ```
 
-5. **Create superuser (optional)**
+6. Create superuser
    ```bash
    python manage.py createsuperuser
    ```
 
-6. **Collect static files**
+7. Collect static files
    ```bash
    python manage.py collectstatic
    ```
 
-7. **Run development server**
+8. Run development server
    ```bash
    python manage.py runserver
    ```
 
 The application will be available at `http://localhost:8000`
 
+## Docker Deployment
+
+### Using Docker Compose
+
+```bash
+docker-compose up --build
+```
+
+This will:
+- Build the Docker image
+- Run database migrations
+- Collect static files
+- Start the Gunicorn server on port 8000
+
 ## Configuration
 
 ### Environment Variables
 
-Create a `.env` file in the project root for environment-specific settings:
+Required environment variables:
 
-```env
-SECRET_KEY=your-secret-key-here
-DEBUG=True
-ALLOWED_HOSTS=localhost,127.0.0.1
-DATABASE_URL=sqlite:///db.sqlite3
-```
+- `SECRET_KEY`: Django secret key (required in production)
+- `DEBUG`: Debug mode (True/False)
+- `ALLOWED_HOSTS`: Comma-separated list of allowed hosts
+- `DATABASE_URL`: Database connection string
+- `CELERY_BROKER_URL`: Redis connection URL for Celery
+- `EMAIL_BACKEND`: Email backend configuration
+- `EMAIL_HOST`: SMTP server host
+- `EMAIL_PORT`: SMTP server port
+- `EMAIL_USE_TLS`: Use TLS for email (True/False)
+- `EMAIL_HOST_USER`: SMTP username
+- `EMAIL_HOST_PASSWORD`: SMTP password
+- `DEFAULT_FROM_EMAIL`: Default sender email
+- `PAYMENT_GATEWAY_KEY`: Payment gateway API key
+- `VIDEO_STREAMING_SERVER`: Video streaming server URL for DRM
 
 ### Database Configuration
 
-The project is configured to use SQLite by default for development. For production, update the database settings in `video_platform/settings.py` to use PostgreSQL or your preferred database.
+The project uses SQLite by default for development. For production, update the database settings in `video_platform/settings.py` to use PostgreSQL:
 
-## API Endpoints
+```python
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'your_database_name',
+        'USER': 'your_database_user',
+        'PASSWORD': 'your_database_password',
+        'HOST': 'localhost',
+        'PORT': '5432',
+    }
+}
+```
+
+## API Documentation
 
 The platform includes REST API endpoints for:
 
@@ -175,8 +213,23 @@ The platform includes REST API endpoints for:
 - Video management (`/api/videos/`)
 - Category listing (`/api/categories/`)
 - Payment processing (`/api/payments/`)
+- User profiles (`/api/accounts/`)
 
-API documentation is available when running the development server.
+API documentation is available at `/api/docs/` when running the development server.
+
+### Authentication
+
+The API uses token-based authentication. Obtain a token by logging in through the API:
+
+```bash
+POST /api/auth/login/
+{
+    "username": "your_username",
+    "password": "your_password"
+}
+```
+
+Include the token in subsequent requests:
 
 ## Development
 
