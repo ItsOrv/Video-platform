@@ -231,6 +231,10 @@ POST /api/auth/login/
 
 Include the token in subsequent requests:
 
+```
+Authorization: Token your_token_here
+```
+
 ## Development
 
 ### Running Tests
@@ -243,38 +247,49 @@ python manage.py test
 
 Follow PEP 8 guidelines for Python code. Use Django's coding style for templates and views.
 
-### Contributing
+### Background Tasks
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+Start Celery worker for background tasks:
 
-## Deployment
+```bash
+celery -A video_platform worker -l info
+```
+
+Start Celery beat for scheduled tasks:
+
+```bash
+celery -A video_platform beat -l info
+```
+
+## Production Deployment
 
 ### Production Checklist
 
-- [ ] Set `DEBUG = False` in settings
-- [ ] Configure proper `ALLOWED_HOSTS`
-- [ ] Set up production database (PostgreSQL recommended)
-- [ ] Configure static file serving (WhiteNoise or CDN)
-- [ ] Set up media file storage (AWS S3 or similar)
-- [ ] Configure email backend
-- [ ] Set up SSL/HTTPS
-- [ ] Configure Celery and Redis for background tasks
-- [ ] Set up monitoring and logging
+- Set `DEBUG = False` in settings
+- Configure proper `ALLOWED_HOSTS`
+- Set up production database (PostgreSQL recommended)
+- Configure static file serving (WhiteNoise or CDN)
+- Set up media file storage (AWS S3 or similar)
+- Configure email backend with real SMTP service
+- Set up SSL/HTTPS
+- Configure Celery and Redis for background tasks
+- Set up monitoring and logging
+- Configure backup strategy
+- Set up error tracking (Sentry recommended)
 
 ### Recommended Production Stack
 
-- **Web Server**: Gunicorn or uWSGI
-- **Reverse Proxy**: Nginx
-- **Database**: PostgreSQL
-- **Cache**: Redis
-- **Media Storage**: AWS S3 or similar
-- **Task Queue**: Celery with Redis broker
+- Web Server: Gunicorn or uWSGI
+- Reverse Proxy: Nginx
+- Database: PostgreSQL
+- Cache: Redis
+- Media Storage: AWS S3 or similar
+- Task Queue: Celery with Redis broker
+- Process Manager: Supervisor or systemd
 
-## Security
+### Security Settings
+
+The platform includes comprehensive security features:
 
 - CSRF protection enabled
 - XSS protection
@@ -282,6 +297,24 @@ Follow PEP 8 guidelines for Python code. Use Django's coding style for templates
 - Secure password hashing
 - Session security
 - Content Security Policy ready
+- Secure cookie settings in production
+- HSTS headers configured
+
+## Models Overview
+
+### Core Models
+
+- `CustomUser`: Extended user model with phone number support
+- `UserProfile`: User profile with subscription and avatar
+- `Video`: Video content with metadata, pricing, and categorization
+- `Category`: Video categories
+- `Tag`: Content tags
+- `Playlist`: User-created playlists
+- `Comment`: Video comments with nested replies
+- `Payment`: Payment transactions
+- `Subscription`: User subscriptions
+- `VideoPurchase`: Individual video purchases
+- `WatchHistory`: User watch history tracking
 
 ## License
 
@@ -290,12 +323,6 @@ This project is proprietary software. All rights reserved.
 ## Support
 
 For issues, questions, or contributions, please contact the development team.
-
-## Changelog
-
-### Version 1.0.0
-- Initial release
-- Core video streaming functionality
 - User authentication system
 - Responsive UI/UX design
 - Mobile optimization
