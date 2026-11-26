@@ -323,8 +323,3 @@ This project is proprietary software. All rights reserved.
 ## Support
 
 For issues, questions, or contributions, please contact the development team.
-- User authentication system
-- Responsive UI/UX design
-- Mobile optimization
-- Live streaming support
-- Premium content management
